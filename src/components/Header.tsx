@@ -71,11 +71,11 @@ export function Header({ currentRoute, clinicInfo, onNavigate }: HeaderProps) {
             onClick={() => handleNavClick('home')}
             className="flex items-center gap-3 shrink-0 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary rounded-md"
           >
-            <div className="w-11 h-11 rounded-md bg-light-primary text-light-on-primary flex items-center justify-center border border-light-outline-variant/30 shrink-0">
-              <span className="material-symbols-outlined text-headline-md" aria-hidden="true">
-                local_hospital
-              </span>
-            </div>
+            <img
+              src="/assets/aistudio/SCDH_logo_Original_6b116ddb.png"
+              alt="Shija City Dental Hospitals Logo"
+              className="h-12 w-auto object-contain shrink-0"
+            />
             <div className="flex flex-col">
               <span className="font-headline text-title-lg text-muted-burgundy leading-tight whitespace-nowrap">
                 {clinicInfo.shortName}

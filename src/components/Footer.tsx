@@ -11,11 +11,11 @@ export function Footer({ clinicInfo, onNavigate }: FooterProps) {
       <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10 py-12 grid grid-cols-1 md:grid-cols-4 gap-8">
         <div className="md:col-span-2 flex flex-col gap-3">
           <div className="flex items-center gap-3">
-            <div className="w-9 h-9 rounded-md bg-light-primary text-light-on-primary flex items-center justify-center shrink-0">
-              <span className="material-symbols-outlined text-title-lg" aria-hidden="true">
-                local_hospital
-              </span>
-            </div>
+            <img
+              src="/assets/aistudio/SCDH_logo_Original_6b116ddb.png"
+              alt="Shija City Dental Hospitals Logo"
+              className="h-11 w-auto object-contain shrink-0 rounded-md bg-white p-1 border border-light-outline-variant/50"
+            />
             <span className="font-headline text-title-lg text-muted-burgundy">{clinicInfo.name}</span>
           </div>
           <p className="font-body text-body-sm text-light-on-surface-variant max-w-md">
