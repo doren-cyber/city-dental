@@ -1,3 +1,4 @@
+import scdhLogo from '../assets/scdh_logo.png';
 import { BookingPrefill, ClinicInfo, PageRoute } from '../types/clinic';
 
 interface FooterProps {
@@ -13,6 +14,11 @@ export function Footer({ clinicInfo, onNavigate }: FooterProps) {
           <div className="flex items-center gap-3">
             <img
               src="/assets/aistudio/SCDH_logo_Original_6b116ddb.png"
+              onError={(e) => {
+                if (e.currentTarget.src !== scdhLogo) {
+                  e.currentTarget.src = scdhLogo;
+                }
+              }}
               alt="Shija City Dental Hospitals Logo"
               className="h-11 w-auto object-contain shrink-0 rounded-md bg-white p-1 border border-light-outline-variant/50"
             />

@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import scdhLogo from '../assets/scdh_logo.png';
 import { BookingPrefill, ClinicInfo, PageRoute } from '../types/clinic';
 
 interface HeaderProps {
@@ -73,6 +74,11 @@ export function Header({ currentRoute, clinicInfo, onNavigate }: HeaderProps) {
           >
             <img
               src="/assets/aistudio/SCDH_logo_Original_6b116ddb.png"
+              onError={(e) => {
+                if (e.currentTarget.src !== scdhLogo) {
+                  e.currentTarget.src = scdhLogo;
+                }
+              }}
               alt="Shija City Dental Hospitals Logo"
               className="h-12 w-auto object-contain shrink-0"
             />

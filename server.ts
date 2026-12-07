@@ -585,36 +585,42 @@ export async function createApp() {
     });
   });
 
-  // Frontend serving: Vite dev middleware vs static dist/
+  // Frontend serving: Vite dev middleware vs static dist/ (Vercel handles static dist/ via CDN)
   const isProd = process.env.NODE_ENV === 'production';
+  const isVercel = Boolean(process.env.VERCEL);
   const distDir = path.resolve(process.cwd(), 'dist');
 
-  if (!isProd) {
-    const { createServer: createViteServer } = await import('vite');
-    const vite = await createViteServer({
-      server: { middlewareMode: true },
-      appType: 'spa',
-    });
-    app.use(vite.middlewares);
-  } else if (fs.existsSync(distDir)) {
-    app.use(express.static(distDir));
-    app.get('/{*path}', (_req, res) => {
-      res.sendFile(path.join(distDir, 'index.html'));
-    });
+  if (!isVercel) {
+    if (!isProd) {
+      const { createServer: createViteServer } = await import('vite');
+      const vite = await createViteServer({
+        server: { middlewareMode: true },
+        appType: 'spa',
+      });
+      app.use(vite.middlewares);
+    } else if (fs.existsSync(distDir)) {
+      app.use(express.static(distDir));
+      app.get('/{*path}', (_req, res) => {
+        res.sendFile(path.join(distDir, 'index.html'));
+      });
+    }
   }
 
   return app;
 }
 
-const port = Number(process.env.PORT) || 3000;
+if (!process.env.VERCEL) {
+  const port = Number(process.env.PORT) || 3000;
 
-createApp()
-  .then((app) => {
-    app.listen(port, '0.0.0.0', () => {
-      console.log(`Shija City Dental Hospitals server listening on http://0.0.0.0:${port}`);
+  createApp()
+    .then((app) => {
+      app.listen(port, '0.0.0.0', () => {
+        console.log(`Shija City Dental Hospitals server listening on http://0.0.0.0:${port}`);
+      });
+    })
+    .catch((err) => {
+      console.error('Failed to start server:', err);
+      process.exit(1);
     });
-  })
-  .catch((err) => {
-    console.error('Failed to start server:', err);
-    process.exit(1);
-  });
+}
+
