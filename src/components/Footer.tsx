@@ -1,0 +1,103 @@
+import { BookingPrefill, ClinicInfo, PageRoute } from '../types/clinic';
+
+interface FooterProps {
+  clinicInfo: ClinicInfo;
+  onNavigate: (route: PageRoute, prefill?: BookingPrefill) => void;
+}
+
+export function Footer({ clinicInfo, onNavigate }: FooterProps) {
+  return (
+    <footer className="bg-light-surface-container-low text-light-on-surface border-t border-light-outline-variant mt-12">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 grid grid-cols-1 md:grid-cols-4 gap-8">
+        <div className="md:col-span-2 flex flex-col gap-3">
+          <div className="flex items-center gap-3">
+            <div className="w-9 h-9 rounded-md bg-light-primary text-light-on-primary flex items-center justify-center shrink-0">
+              <span className="material-symbols-outlined text-title-lg" aria-hidden="true">
+                local_hospital
+              </span>
+            </div>
+            <span className="font-headline text-title-lg text-muted-burgundy">{clinicInfo.name}</span>
+          </div>
+          <p className="font-body text-body-sm text-light-on-surface-variant max-w-md">
+            An offsite clinic associated with {clinicInfo.parentOrganization}, {clinicInfo.cityLabel}.
+            &ldquo;Advanced Dental Care. Trusted Specialist Consultations.&rdquo;
+          </p>
+          <p className="font-body text-body-sm text-light-on-surface-variant">
+            {clinicInfo.streetAddress}, {clinicInfo.cityStateCountry}
+          </p>
+        </div>
+
+        <div className="flex flex-col gap-2 items-start">
+          <span className="font-label text-label-lg text-muted-burgundy">Patient Links</span>
+          <button
+            type="button"
+            onClick={() => onNavigate('dental-services')}
+            className="font-body text-body-sm text-light-primary hover:underline text-left"
+          >
+            Dental Services
+          </button>
+          <button
+            type="button"
+            onClick={() => onNavigate('visiting-specialists')}
+            className="font-body text-body-sm text-light-primary hover:underline text-left"
+          >
+            Visiting Specialists
+          </button>
+          <button
+            type="button"
+            onClick={() => onNavigate('opd-schedule')}
+            className="font-body text-body-sm text-light-primary hover:underline text-left"
+          >
+            OPD Schedule
+          </button>
+          <button
+            type="button"
+            onClick={() => onNavigate('our-doctors')}
+            className="font-body text-body-sm text-light-primary hover:underline text-left"
+          >
+            Our Doctors
+          </button>
+          <button
+            type="button"
+            onClick={() => onNavigate('book-appointment')}
+            className="font-body text-body-sm text-light-primary hover:underline text-left"
+          >
+            Book Appointment
+          </button>
+        </div>
+
+        <div className="flex flex-col gap-2 items-start">
+          <span className="font-label text-label-lg text-muted-burgundy">Clinic &amp; Portal</span>
+          <button
+            type="button"
+            onClick={() => onNavigate('about-us')}
+            className="font-body text-body-sm text-light-primary hover:underline text-left"
+          >
+            About Us
+          </button>
+          <button
+            type="button"
+            onClick={() => onNavigate('contact-us')}
+            className="font-body text-body-sm text-light-primary hover:underline text-left"
+          >
+            Contact Us
+          </button>
+          <button
+            type="button"
+            onClick={() => onNavigate('admin-dashboard')}
+            className="font-body text-body-sm text-light-primary hover:underline mt-2 inline-flex items-center gap-1.5 text-left"
+          >
+            <span className="material-symbols-outlined text-body-md" aria-hidden="true">
+              admin_panel_settings
+            </span>
+            <span>IT / Admin Dashboard</span>
+          </button>
+        </div>
+      </div>
+
+      <div className="border-t border-light-outline-variant py-4 px-4 sm:px-6 lg:px-8 text-center font-body text-body-sm text-light-on-surface-variant">
+        {clinicInfo.name} &middot; {clinicInfo.cityLabel} &middot; Associated with {clinicInfo.parentOrganization}
+      </div>
+    </footer>
+  );
+}
