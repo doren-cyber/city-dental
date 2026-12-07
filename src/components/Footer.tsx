@@ -1,5 +1,6 @@
 import scdhLogo from '../assets/scdh_logo.png';
 import { BookingPrefill, ClinicInfo, PageRoute } from '../types/clinic';
+import { BrandTitle } from './BrandTitle';
 
 interface FooterProps {
   clinicInfo: ClinicInfo;
@@ -22,7 +23,9 @@ export function Footer({ clinicInfo, onNavigate }: FooterProps) {
               alt="Shija City Dental Hospitals Logo"
               className="h-11 w-auto object-contain shrink-0 rounded-md bg-white p-1 border border-light-outline-variant/50"
             />
-            <span className="font-headline text-title-lg text-muted-burgundy">{clinicInfo.name}</span>
+            <span className="font-headline text-title-lg text-muted-burgundy">
+              <BrandTitle text={clinicInfo.name} />
+            </span>
           </div>
           <p className="font-body text-body-sm text-light-on-surface-variant max-w-md">
             {clinicInfo.tagline
@@ -109,7 +112,10 @@ export function Footer({ clinicInfo, onNavigate }: FooterProps) {
       </div>
 
       <div className="border-t border-light-outline-variant py-4 px-5 sm:px-8 lg:px-10 text-center font-body text-body-sm text-light-on-surface-variant">
-        {clinicInfo.name} &middot; {clinicInfo.streetAddress}, {clinicInfo.cityLabel}
+        <span className="text-muted-burgundy font-medium">
+          <BrandTitle text={clinicInfo.name} />
+        </span>{' '}
+        &middot; {clinicInfo.streetAddress}, {clinicInfo.cityLabel}
         {clinicInfo.registrationNo ? ` · Reg No: ${clinicInfo.registrationNo}` : ''}
       </div>
     </footer>

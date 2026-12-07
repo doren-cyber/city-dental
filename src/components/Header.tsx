@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import scdhLogo from '../assets/scdh_logo.png';
 import { BookingPrefill, ClinicInfo, PageRoute } from '../types/clinic';
+import { BrandTitle } from './BrandTitle';
 
 interface HeaderProps {
   currentRoute: PageRoute;
@@ -87,7 +88,7 @@ export function Header({ currentRoute, clinicInfo, onNavigate }: HeaderProps) {
             />
             <div className="flex flex-col">
               <span className="font-headline text-title-lg text-muted-burgundy leading-tight whitespace-nowrap">
-                {clinicInfo.shortName}
+                <BrandTitle text={clinicInfo.shortName} />
               </span>
               <span className="font-label text-label-sm text-light-primary whitespace-nowrap">
                 {clinicInfo.cityLabel}

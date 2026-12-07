@@ -1,4 +1,5 @@
 import { STITCH_IMAGES } from '../data/clinicData';
+import { BrandTitle } from '../components/BrandTitle';
 import { ImageWithFallback } from '../components/ImageWithFallback';
 import {
   BookingPrefill,
@@ -241,7 +242,7 @@ export function HomePage({
         <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
           <div className="mb-10">
             <h2 className="font-headline text-headline-lg-mobile lg:text-headline-lg text-muted-burgundy">
-              Why Choose Shija City Dental Hospitals
+              Why Choose <BrandTitle text="ShijaCity Dental Hospital" />
             </h2>
             <p className="font-body text-body-md text-light-on-surface-variant mt-2 max-w-prose">
               Hospital-grade standards combined with convenient city access in Imphal.
@@ -470,7 +471,9 @@ export function HomePage({
         <div className="p-8 rounded-xl bg-light-surface-container-low text-light-on-surface border border-light-outline-variant shadow-sm grid grid-cols-1 md:grid-cols-3 gap-8 items-center">
           <div className="flex flex-col gap-2">
             <span className="font-label text-label-sm text-light-secondary uppercase tracking-wider">Visit Us</span>
-            <h2 className="font-headline text-headline-md text-muted-burgundy">{clinicInfo.name}</h2>
+            <h2 className="font-headline text-headline-md text-muted-burgundy">
+              <BrandTitle text={clinicInfo.name} />
+            </h2>
             <p className="font-body text-body-md text-light-on-surface-variant">
               {clinicInfo.streetAddress}, {clinicInfo.cityStateCountry}
             </p>

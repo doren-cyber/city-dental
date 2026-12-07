@@ -1,4 +1,5 @@
 import { FormEvent, useState } from 'react';
+import { BrandTitle } from '../components/BrandTitle';
 import { ClinicInfo, EnquiryMessage } from '../types/clinic';
 
 interface ContactUsPageProps {
@@ -52,7 +53,7 @@ export function ContactUsPage({ clinicInfo, onSubmitEnquiry }: ContactUsPageProp
           Location &amp; Patient Support
         </span>
         <h1 className="font-headline text-headline-lg-mobile lg:text-display-lg text-muted-burgundy">
-          Contact Shija City Dental Hospitals
+          Contact <BrandTitle text="ShijaCity Dental Hospital" />
         </h1>
         <p className="font-body text-body-lg text-light-on-surface-variant max-w-2xl">
           Reach our central Imphal clinic desk for dental OPD timings, visiting specialist confirmations, or directions.
