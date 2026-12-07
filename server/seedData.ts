@@ -1,11 +1,11 @@
-import {
+import type {
   AppointmentRequest,
   ClinicInfo,
   DentalService,
   DoctorProfile,
   OpdScheduleSlot,
   VisitingSpeciality,
-} from '../types/clinic';
+} from '../src/types/clinic.ts';
 
 export const STITCH_IMAGES = {
   heroClinic:
@@ -24,7 +24,7 @@ export const STITCH_IMAGES = {
     'https://lh3.googleusercontent.com/aida/ALJJyrDOtBb7ivgJwlx-L0SY2lLFRlPJlswZDWsGvjT53_kOtC7JFdHt7-pRTvOo0RPXYMOMhnxBG8R6GYSy6XUTUG3Wr8edgAV4In8LTCxE6tnDckIc6g_efUA5VZZm2E3qW6WE1q0OgwZXegr84J0ukTfPjZndlM7Qzg6bZKViGIGzBAAt7rcvfbKENu_K_p8fhk9lAaNDqA5ODa8RY5Yy0r0DDoAZSz3yEUwYjqgVzyOsqCekkORQsRfSJFxBeVyi6g',
 };
 
-export const DEFAULT_CLINIC_INFO: ClinicInfo = {
+export const SEED_CLINIC_INFO: ClinicInfo = {
   name: 'Shija City Dental Hospitals',
   shortName: 'Shija City Dental',
   cityLabel: 'Imphal, Manipur',
@@ -38,7 +38,7 @@ export const DEFAULT_CLINIC_INFO: ClinicInfo = {
   email: 'citydental@shijahospitals.com',
 };
 
-export const DEFAULT_DENTAL_SERVICES: DentalService[] = [
+export const SEED_DENTAL_SERVICES: DentalService[] = [
   {
     id: 'general-dentistry',
     title: 'General Dentistry',
@@ -167,7 +167,7 @@ export const DEFAULT_DENTAL_SERVICES: DentalService[] = [
   },
 ];
 
-export const DEFAULT_VISITING_SPECIALISTS: VisitingSpeciality[] = [
+export const SEED_VISITING_SPECIALISTS: VisitingSpeciality[] = [
   {
     id: 'cardiology',
     speciality: 'Cardiology',
@@ -242,7 +242,7 @@ export const DEFAULT_VISITING_SPECIALISTS: VisitingSpeciality[] = [
   },
 ];
 
-export const DEFAULT_OPD_SCHEDULE: OpdScheduleSlot[] = [
+export const SEED_OPD_SCHEDULE: OpdScheduleSlot[] = [
   {
     id: 'opd-dental-morning',
     title: 'Daily Dental OPD — Morning Session',
@@ -325,7 +325,7 @@ export const DEFAULT_OPD_SCHEDULE: OpdScheduleSlot[] = [
   },
 ];
 
-export const DEFAULT_DOCTORS: DoctorProfile[] = [
+export const SEED_DOCTORS: DoctorProfile[] = [
   {
     id: 'dr-monika',
     name: 'Dr. Th. Monika Devi',
@@ -436,7 +436,7 @@ export const DEFAULT_DOCTORS: DoctorProfile[] = [
   },
 ];
 
-export const DEFAULT_APPOINTMENTS: AppointmentRequest[] = [
+export const SEED_APPOINTMENTS: AppointmentRequest[] = [
   {
     id: 'apt-1',
     referenceCode: 'SCDH-2612-104',

@@ -1,4 +1,5 @@
 import { FormEvent, useEffect, useState } from 'react';
+import { lookupAppointmentStatus } from '../api/clinicApi';
 import {
   AppointmentRequest,
   AppointmentType,
@@ -16,7 +17,9 @@ interface BookAppointmentPageProps {
   visitingSpecialists: VisitingSpeciality[];
   doctors: DoctorProfile[];
   prefill: BookingPrefill | null;
-  onCreateAppointment: (request: Omit<AppointmentRequest, 'id' | 'referenceCode' | 'status' | 'createdAt'>) => AppointmentRequest;
+  onCreateAppointment: (
+    request: Omit<AppointmentRequest, 'id' | 'referenceCode' | 'status' | 'createdAt'>
+  ) => Promise<AppointmentRequest>;
   onNavigate: (route: PageRoute, prefill?: BookingPrefill) => void;
 }
 
@@ -61,8 +64,16 @@ export function BookAppointmentPage({
   const [phone, setPhone] = useState('');
   const [email, setEmail] = useState('');
   const [notes, setNotes] = useState('');
+  const [submitting, setSubmitting] = useState(false);
   const [formError, setFormError] = useState<string | null>(null);
   const [confirmedBooking, setConfirmedBooking] = useState<AppointmentRequest | null>(null);
+
+  // Patient self-service status lookup
+  const [lookupRef, setLookupRef] = useState('');
+  const [lookupPhoneLast4, setLookupPhoneLast4] = useState('');
+  const [lookupLoading, setLookupLoading] = useState(false);
+  const [lookupError, setLookupError] = useState<string | null>(null);
+  const [lookupResult, setLookupResult] = useState<Awaited<ReturnType<typeof lookupAppointmentStatus>> | null>(null);
 
   useEffect(() => {
     if (!prefill) return;
@@ -105,7 +116,7 @@ export function BookAppointmentPage({
       ? visitingSpecialists.find((s) => s.speciality === serviceOrSpeciality)
       : undefined;
 
-  const handleSubmit = (e: FormEvent) => {
+  const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
     setFormError(null);
 
@@ -128,30 +139,55 @@ export function BookAppointmentPage({
       return;
     }
 
-    const created = onCreateAppointment({
-      type,
-      serviceOrSpeciality,
-      preferredDoctor:
-        preferredDoctor ||
-        selectedSpecialistMeta?.consultantName ||
-        (type === 'dental' ? 'Any Available Dental Surgeon' : 'Visiting Consultant'),
-      preferredDate,
-      preferredTimeSlot,
-      patientName: patientName.trim(),
-      patientAge: patientAge.trim() || 'Not specified',
-      patientGender,
-      phone: phone.trim(),
-      email: email.trim(),
-      notes: notes.trim(),
-    });
+    setSubmitting(true);
+    try {
+      const created = await onCreateAppointment({
+        type,
+        serviceOrSpeciality,
+        preferredDoctor:
+          preferredDoctor ||
+          selectedSpecialistMeta?.consultantName ||
+          (type === 'dental' ? 'Any Available Dental Surgeon' : 'Visiting Consultant'),
+        preferredDate,
+        preferredTimeSlot,
+        patientName: patientName.trim(),
+        patientAge: patientAge.trim() || 'Not specified',
+        patientGender,
+        phone: phone.trim(),
+        email: email.trim(),
+        notes: notes.trim(),
+      });
+      setConfirmedBooking(created);
+    } catch (err) {
+      setFormError(err instanceof Error ? err.message : 'Unable to submit appointment request.');
+    } finally {
+      setSubmitting(false);
+    }
+  };
 
-    setConfirmedBooking(created);
+  const handleLookup = async (e: FormEvent) => {
+    e.preventDefault();
+    setLookupError(null);
+    setLookupResult(null);
+    if (!lookupRef.trim() || lookupPhoneLast4.replace(/[^\d]/g, '').length !== 4) {
+      setLookupError('Enter your Reference ID and the last 4 digits of your phone number.');
+      return;
+    }
+    setLookupLoading(true);
+    try {
+      const result = await lookupAppointmentStatus(lookupRef, lookupPhoneLast4);
+      setLookupResult(result);
+    } catch (err) {
+      setLookupError(err instanceof Error ? err.message : 'No matching booking found.');
+    } finally {
+      setLookupLoading(false);
+    }
   };
 
   if (confirmedBooking) {
     return (
       <div className="max-w-3xl mx-auto px-5 sm:px-8 lg:px-10 py-12 lg:py-16">
-        <div className="p-8 sm:p-10 rounded-xl bg-light-surface-container-lowest border border-light-outline-variant shadow-sm flex flex-col gap-6">
+        <div className="p-6 sm:p-10 rounded-xl bg-light-surface-container-lowest border border-light-outline-variant shadow-sm flex flex-col gap-6">
           <div className="flex items-center gap-3">
             <div className="w-12 h-12 rounded-full bg-success/15 text-success flex items-center justify-center shrink-0">
               <span className="material-symbols-outlined text-headline-md" aria-hidden="true">
@@ -160,7 +196,7 @@ export function BookAppointmentPage({
             </div>
             <div>
               <p className="font-label text-label-sm text-success uppercase tracking-wider">
-                Appointment Request Received
+                Appointment Request Saved
               </p>
               <h1 className="font-headline text-headline-md text-muted-burgundy">
                 Thank you, {confirmedBooking.patientName}
@@ -169,11 +205,11 @@ export function BookAppointmentPage({
           </div>
 
           <p className="font-body text-body-md text-light-on-surface-variant">
-            Your OPD appointment request has been logged with the reception desk at {clinicInfo.name}. Our coordinator
-            will confirm your exact token number via phone or WhatsApp.
+            Your OPD appointment request has been saved to the reception system at {clinicInfo.name}. Save your
+            Reference ID below to check confirmation status anytime.
           </p>
 
-          <div className="p-6 rounded-lg bg-light-surface-container-low border border-light-outline-variant grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div className="p-5 sm:p-6 rounded-lg bg-light-surface-container-low border border-light-outline-variant grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
               <p className="font-label text-label-sm text-light-on-surface-variant">Reference ID</p>
               <p className="font-mono text-title-md text-light-primary tabular-nums">
@@ -222,22 +258,13 @@ export function BookAppointmentPage({
               Book Another Appointment
             </button>
 
-            <div className="flex flex-wrap gap-3">
-              <button
-                type="button"
-                onClick={() => onNavigate('admin-dashboard')}
-                className="px-5 py-2.5 rounded-md bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-lg hover:bg-light-surface-container-low"
-              >
-                View in Reception Queue
-              </button>
-              <button
-                type="button"
-                onClick={() => onNavigate('home')}
-                className="px-5 py-2.5 rounded-md bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container"
-              >
-                Back to Home
-              </button>
-            </div>
+            <button
+              type="button"
+              onClick={() => onNavigate('home')}
+              className="px-5 py-2.5 rounded-md bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container"
+            >
+              Back to Home
+            </button>
           </div>
         </div>
       </div>
@@ -286,7 +313,7 @@ export function BookAppointmentPage({
                 <div>
                   <p className="font-title text-title-md text-muted-burgundy">Daily Dental OPD</p>
                   <p className="font-body text-body-sm text-light-on-surface-variant">
-                    Mon – Sat · Fillings, RCT, Implants, Orthodontics
+                    Mon – Sat &middot; Fillings, RCT, Implants, Orthodontics
                   </p>
                 </div>
               </button>
@@ -306,7 +333,7 @@ export function BookAppointmentPage({
                 <div>
                   <p className="font-title text-title-md text-muted-burgundy">Visiting Specialist OPD</p>
                   <p className="font-body text-body-sm text-light-on-surface-variant">
-                    Fixed Weekly Days · Shija Hospitals Consultants
+                    Fixed Weekly Days &middot; Shija Hospitals Consultants
                   </p>
                 </div>
               </button>
@@ -536,9 +563,10 @@ export function BookAppointmentPage({
             </span>
             <button
               type="submit"
-              className="px-6 py-3 rounded-md bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container transition-colors shadow-sm"
+              disabled={submitting}
+              className="px-6 py-3 rounded-md bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container disabled:opacity-60 transition-colors shadow-sm"
             >
-              Confirm Appointment Request
+              {submitting ? 'Submitting...' : 'Confirm Appointment Request'}
             </button>
           </div>
         </form>
@@ -546,6 +574,66 @@ export function BookAppointmentPage({
 
       {/* Right Summary Sidebar */}
       <aside className="lg:col-span-4 flex flex-col gap-6">
+        {/* Check Booking Status */}
+        <div className="p-6 rounded-xl bg-light-surface-container-lowest border border-light-outline-variant shadow-sm flex flex-col gap-4">
+          <div>
+            <h2 className="font-headline text-title-lg text-muted-burgundy">Check Booking Status</h2>
+            <p className="font-body text-body-sm text-light-on-surface-variant mt-1">
+              Already booked? Enter your Reference ID and last 4 digits of your phone.
+            </p>
+          </div>
+          <form onSubmit={handleLookup} className="flex flex-col gap-3">
+            <input
+              type="text"
+              value={lookupRef}
+              onChange={(e) => setLookupRef(e.target.value)}
+              placeholder="Reference ID (e.g. SCDH-2612-104)"
+              aria-label="Booking Reference ID"
+              className="w-full px-3.5 py-2 rounded-md bg-light-surface border border-light-outline-variant font-mono text-mono-sm text-light-on-surface focus:outline-none focus:border-light-primary"
+            />
+            <input
+              type="text"
+              maxLength={4}
+              value={lookupPhoneLast4}
+              onChange={(e) => setLookupPhoneLast4(e.target.value.replace(/[^\d]/g, ''))}
+              placeholder="Last 4 digits of phone"
+              aria-label="Last 4 digits of phone"
+              className="w-full px-3.5 py-2 rounded-md bg-light-surface border border-light-outline-variant font-mono text-mono-sm text-light-on-surface focus:outline-none focus:border-light-primary"
+            />
+            <button
+              type="submit"
+              disabled={lookupLoading}
+              className="px-4 py-2.5 rounded-md bg-light-surface-container-low border border-light-outline-variant text-light-primary font-label text-label-lg hover:bg-light-surface transition-colors"
+            >
+              {lookupLoading ? 'Checking...' : 'Check Status'}
+            </button>
+          </form>
+
+          {lookupError && (
+            <p role="alert" className="font-body text-body-sm text-light-error">
+              {lookupError}
+            </p>
+          )}
+
+          {lookupResult && (
+            <div className="p-4 rounded-lg bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-1.5">
+              <div className="flex items-center justify-between gap-2">
+                <span className="font-mono text-mono-sm text-light-primary tabular-nums">
+                  {lookupResult.referenceCode}
+                </span>
+                <span className="font-label text-label-sm text-muted-burgundy">{lookupResult.status}</span>
+              </div>
+              <p className="font-title text-title-md text-muted-burgundy">{lookupResult.patientName}</p>
+              <p className="font-body text-body-sm text-light-on-surface-variant">
+                {lookupResult.serviceOrSpeciality} &middot; {lookupResult.preferredDoctor}
+              </p>
+              <p className="font-mono text-mono-sm text-light-on-surface tabular-nums">
+                {lookupResult.preferredDate} &middot; {lookupResult.preferredTimeSlot}
+              </p>
+            </div>
+          )}
+        </div>
+
         <div className="p-6 rounded-xl bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-4">
           <h2 className="font-headline text-title-lg text-muted-burgundy">OPD Desk Assistance</h2>
           <p className="font-body text-body-sm text-light-on-surface-variant">
@@ -573,30 +661,6 @@ export function BookAppointmentPage({
               <span>Chat on WhatsApp</span>
             </a>
           </div>
-        </div>
-
-        <div className="p-6 rounded-xl bg-light-surface-container-lowest border border-light-outline-variant flex flex-col gap-3">
-          <h3 className="font-headline text-title-md text-muted-burgundy">What to Bring</h3>
-          <ul className="flex flex-col gap-2 font-body text-body-sm text-light-on-surface-variant">
-            <li className="flex items-start gap-2">
-              <span className="material-symbols-outlined text-title-md text-light-primary" aria-hidden="true">
-                badge
-              </span>
-              <span>Government photo ID and Shija Hospitals UHID card (if previously registered)</span>
-            </li>
-            <li className="flex items-start gap-2">
-              <span className="material-symbols-outlined text-title-md text-light-primary" aria-hidden="true">
-                description
-              </span>
-              <span>Recent dental X-rays, blood sugar/BP logs, or current medication list</span>
-            </li>
-            <li className="flex items-start gap-2">
-              <span className="material-symbols-outlined text-title-md text-light-primary" aria-hidden="true">
-                schedule
-              </span>
-              <span>Please arrive 15 minutes before your preferred time slot</span>
-            </li>
-          </ul>
         </div>
       </aside>
     </div>

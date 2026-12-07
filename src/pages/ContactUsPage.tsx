@@ -3,7 +3,7 @@ import { ClinicInfo, EnquiryMessage } from '../types/clinic';
 
 interface ContactUsPageProps {
   clinicInfo: ClinicInfo;
-  onSubmitEnquiry: (enquiry: Omit<EnquiryMessage, 'id' | 'createdAt'>) => void;
+  onSubmitEnquiry: (enquiry: Omit<EnquiryMessage, 'id' | 'createdAt' | 'status'>) => Promise<void>;
 }
 
 export function ContactUsPage({ clinicInfo, onSubmitEnquiry }: ContactUsPageProps) {
@@ -12,10 +12,11 @@ export function ContactUsPage({ clinicInfo, onSubmitEnquiry }: ContactUsPageProp
   const [email, setEmail] = useState('');
   const [subject, setSubject] = useState('Dental Treatment Enquiry');
   const [message, setMessage] = useState('');
+  const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [submitted, setSubmitted] = useState(false);
 
-  const handleSubmit = (e: FormEvent) => {
+  const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
     setError(null);
     if (!name.trim() || phone.replace(/[^\d+]/g, '').length < 10 || !message.trim()) {
@@ -23,18 +24,25 @@ export function ContactUsPage({ clinicInfo, onSubmitEnquiry }: ContactUsPageProp
       return;
     }
 
-    onSubmitEnquiry({
-      name: name.trim(),
-      phone: phone.trim(),
-      email: email.trim(),
-      subject,
-      message: message.trim(),
-    });
-    setSubmitted(true);
-    setName('');
-    setPhone('');
-    setEmail('');
-    setMessage('');
+    setSubmitting(true);
+    try {
+      await onSubmitEnquiry({
+        name: name.trim(),
+        phone: phone.trim(),
+        email: email.trim(),
+        subject,
+        message: message.trim(),
+      });
+      setSubmitted(true);
+      setName('');
+      setPhone('');
+      setEmail('');
+      setMessage('');
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Could not send enquiry.');
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (
@@ -140,7 +148,7 @@ export function ContactUsPage({ clinicInfo, onSubmitEnquiry }: ContactUsPageProp
                   check_circle
                 </span>
                 <p className="font-body text-body-md">
-                  Your enquiry has been sent to the reception desk. We will contact you shortly.
+                  Your enquiry has been saved for the reception desk. We will contact you shortly.
                 </p>
               </div>
             )}
@@ -233,9 +241,10 @@ export function ContactUsPage({ clinicInfo, onSubmitEnquiry }: ContactUsPageProp
               <div className="pt-2 flex justify-end">
                 <button
                   type="submit"
-                  className="px-6 py-3 rounded-md bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container transition-colors"
+                  disabled={submitting}
+                  className="px-6 py-3 rounded-md bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container disabled:opacity-60 transition-colors"
                 >
-                  Submit Enquiry
+                  {submitting ? 'Sending...' : 'Submit Enquiry'}
                 </button>
               </div>
             </form>

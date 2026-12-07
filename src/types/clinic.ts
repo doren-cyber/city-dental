@@ -102,6 +102,7 @@ export interface EnquiryMessage {
   email: string;
   subject: string;
   message: string;
+  status?: 'New' | 'Reviewed';
   createdAt: string;
 }
 

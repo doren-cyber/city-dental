@@ -1,8 +1,12 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
+import {
+  fetchPublicClinicData,
+  submitAppointmentRequest,
+  submitEnquiryMessage,
+} from './api/clinicApi';
 import { Footer } from './components/Footer';
 import { Header } from './components/Header';
 import {
-  DEFAULT_APPOINTMENTS,
   DEFAULT_CLINIC_INFO,
   DEFAULT_DENTAL_SERVICES,
   DEFAULT_DOCTORS,
@@ -18,51 +22,17 @@ import { HomePage } from './pages/HomePage';
 import { OpdSchedulePage } from './pages/OpdSchedulePage';
 import { OurDoctorsPage } from './pages/OurDoctorsPage';
 import { VisitingSpecialistsPage } from './pages/VisitingSpecialistsPage';
-import {
+import type {
   AppointmentRequest,
-  AppointmentStatus,
   BookingPrefill,
   ClinicInfo,
+  DentalService,
+  DoctorProfile,
   EnquiryMessage,
   OpdScheduleSlot,
   PageRoute,
   VisitingSpeciality,
 } from './types/clinic';
-
-const STORAGE_KEY = 'shija_city_dental_state_v1';
-
-interface PersistedClinicState {
-  clinicInfo: ClinicInfo;
-  visitingSpecialists: VisitingSpeciality[];
-  opdSchedule: OpdScheduleSlot[];
-  appointments: AppointmentRequest[];
-  enquiries: EnquiryMessage[];
-}
-
-function loadInitialState(): PersistedClinicState {
-  try {
-    const raw = localStorage.getItem(STORAGE_KEY);
-    if (raw) {
-      const parsed = JSON.parse(raw) as Partial<PersistedClinicState>;
-      return {
-        clinicInfo: parsed.clinicInfo ?? DEFAULT_CLINIC_INFO,
-        visitingSpecialists: parsed.visitingSpecialists ?? DEFAULT_VISITING_SPECIALISTS,
-        opdSchedule: parsed.opdSchedule ?? DEFAULT_OPD_SCHEDULE,
-        appointments: parsed.appointments ?? DEFAULT_APPOINTMENTS,
-        enquiries: parsed.enquiries ?? [],
-      };
-    }
-  } catch {
-    // Fallback cleanly to defaults
-  }
-  return {
-    clinicInfo: DEFAULT_CLINIC_INFO,
-    visitingSpecialists: DEFAULT_VISITING_SPECIALISTS,
-    opdSchedule: DEFAULT_OPD_SCHEDULE,
-    appointments: DEFAULT_APPOINTMENTS,
-    enquiries: [],
-  };
-}
 
 const VALID_ROUTES: PageRoute[] = [
   'home',
@@ -84,15 +54,33 @@ function getRouteFromHash(): PageRoute {
 export default function App() {
   const [currentRoute, setCurrentRoute] = useState<PageRoute>(() => getRouteFromHash());
   const [bookingPrefill, setBookingPrefill] = useState<BookingPrefill | null>(null);
-  const [state, setState] = useState<PersistedClinicState>(() => loadInitialState());
+
+  // Admin session token held strictly in React memory (never persisted in localStorage)
+  const [adminToken, setAdminToken] = useState<string | null>(null);
+
+  const [clinicInfo, setClinicInfo] = useState<ClinicInfo>(DEFAULT_CLINIC_INFO);
+  const [dentalServices, setDentalServices] = useState<DentalService[]>(DEFAULT_DENTAL_SERVICES);
+  const [visitingSpecialists, setVisitingSpecialists] =
+    useState<VisitingSpeciality[]>(DEFAULT_VISITING_SPECIALISTS);
+  const [opdSchedule, setOpdSchedule] = useState<OpdScheduleSlot[]>(DEFAULT_OPD_SCHEDULE);
+  const [doctors, setDoctors] = useState<DoctorProfile[]>(DEFAULT_DOCTORS);
+
+  const refreshPublicData = useCallback(async () => {
+    try {
+      const data = await fetchPublicClinicData();
+      setClinicInfo(data.clinicInfo);
+      setDentalServices(data.dentalServices);
+      setVisitingSpecialists(data.visitingSpecialists);
+      setOpdSchedule(data.opdSchedule);
+      setDoctors(data.doctors);
+    } catch {
+      // Keep default/current snapshot if network temporarily unavailable
+    }
+  }, []);
 
   useEffect(() => {
-    try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-    } catch {
-      // Ignore storage quota errors
-    }
-  }, [state]);
+    refreshPublicData();
+  }, [refreshPublicData]);
 
   useEffect(() => {
     const handleHashChange = () => {
@@ -109,138 +97,72 @@ export default function App() {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
-  const handleCreateAppointment = (
+  const handleCreateAppointment = async (
     request: Omit<AppointmentRequest, 'id' | 'referenceCode' | 'status' | 'createdAt'>
-  ): AppointmentRequest => {
-    const randomDigits = Math.floor(100 + Math.random() * 900);
-    const created: AppointmentRequest = {
-      ...request,
-      id: `apt-${Date.now()}`,
-      referenceCode: `SCDH-2612-${randomDigits}`,
-      status: 'Pending',
-      createdAt: new Date().toISOString(),
-    };
-    setState((prev) => ({
-      ...prev,
-      appointments: [created, ...prev.appointments],
-    }));
-    return created;
+  ): Promise<AppointmentRequest> => {
+    return submitAppointmentRequest(request);
   };
 
-  const handleUpdateAppointmentStatus = (id: string, status: AppointmentStatus) => {
-    setState((prev) => ({
-      ...prev,
-      appointments: prev.appointments.map((apt) => (apt.id === id ? { ...apt, status } : apt)),
-    }));
-  };
-
-  const handleUpdateOpdSlot = (updatedSlot: OpdScheduleSlot) => {
-    setState((prev) => ({
-      ...prev,
-      opdSchedule: prev.opdSchedule.map((slot) => (slot.id === updatedSlot.id ? updatedSlot : slot)),
-    }));
-  };
-
-  const handleUpdateVisitingSpeciality = (updatedSpec: VisitingSpeciality) => {
-    setState((prev) => ({
-      ...prev,
-      visitingSpecialists: prev.visitingSpecialists.map((spec) =>
-        spec.id === updatedSpec.id ? updatedSpec : spec
-      ),
-    }));
-  };
-
-  const handleUpdateClinicInfo = (info: ClinicInfo) => {
-    setState((prev) => ({ ...prev, clinicInfo: info }));
-  };
-
-  const handleSubmitEnquiry = (enquiry: Omit<EnquiryMessage, 'id' | 'createdAt'>) => {
-    const created: EnquiryMessage = {
-      ...enquiry,
-      id: `enq-${Date.now()}`,
-      createdAt: new Date().toISOString(),
-    };
-    setState((prev) => ({
-      ...prev,
-      enquiries: [created, ...prev.enquiries],
-    }));
-  };
-
-  const handleResetDefaults = () => {
-    const fresh: PersistedClinicState = {
-      clinicInfo: DEFAULT_CLINIC_INFO,
-      visitingSpecialists: DEFAULT_VISITING_SPECIALISTS,
-      opdSchedule: DEFAULT_OPD_SCHEDULE,
-      appointments: DEFAULT_APPOINTMENTS,
-      enquiries: [],
-    };
-    setState(fresh);
+  const handleSubmitEnquiry = async (
+    enquiry: Omit<EnquiryMessage, 'id' | 'createdAt' | 'status'>
+  ): Promise<void> => {
+    await submitEnquiryMessage(enquiry);
   };
 
   return (
     <div className="min-h-screen flex flex-col bg-light-surface text-light-on-surface">
-      <Header currentRoute={currentRoute} clinicInfo={state.clinicInfo} onNavigate={handleNavigate} />
+      <Header currentRoute={currentRoute} clinicInfo={clinicInfo} onNavigate={handleNavigate} />
 
       <main className="flex-1">
         {currentRoute === 'home' && (
           <HomePage
-            clinicInfo={state.clinicInfo}
-            dentalServices={DEFAULT_DENTAL_SERVICES}
-            visitingSpecialists={state.visitingSpecialists}
-            opdSchedule={state.opdSchedule}
-            doctors={DEFAULT_DOCTORS}
+            clinicInfo={clinicInfo}
+            dentalServices={dentalServices}
+            visitingSpecialists={visitingSpecialists}
+            opdSchedule={opdSchedule}
+            doctors={doctors}
             onNavigate={handleNavigate}
           />
         )}
         {currentRoute === 'about-us' && (
-          <AboutPage clinicInfo={state.clinicInfo} onNavigate={handleNavigate} />
+          <AboutPage clinicInfo={clinicInfo} onNavigate={handleNavigate} />
         )}
         {currentRoute === 'dental-services' && (
-          <DentalServicesPage dentalServices={DEFAULT_DENTAL_SERVICES} onNavigate={handleNavigate} />
+          <DentalServicesPage dentalServices={dentalServices} onNavigate={handleNavigate} />
         )}
         {currentRoute === 'visiting-specialists' && (
-          <VisitingSpecialistsPage
-            visitingSpecialists={state.visitingSpecialists}
-            onNavigate={handleNavigate}
-          />
+          <VisitingSpecialistsPage visitingSpecialists={visitingSpecialists} onNavigate={handleNavigate} />
         )}
         {currentRoute === 'opd-schedule' && (
-          <OpdSchedulePage opdSchedule={state.opdSchedule} onNavigate={handleNavigate} />
+          <OpdSchedulePage opdSchedule={opdSchedule} onNavigate={handleNavigate} />
         )}
         {currentRoute === 'our-doctors' && (
-          <OurDoctorsPage doctors={DEFAULT_DOCTORS} onNavigate={handleNavigate} />
+          <OurDoctorsPage doctors={doctors} onNavigate={handleNavigate} />
         )}
         {currentRoute === 'book-appointment' && (
           <BookAppointmentPage
-            clinicInfo={state.clinicInfo}
-            dentalServices={DEFAULT_DENTAL_SERVICES}
-            visitingSpecialists={state.visitingSpecialists}
-            doctors={DEFAULT_DOCTORS}
+            clinicInfo={clinicInfo}
+            dentalServices={dentalServices}
+            visitingSpecialists={visitingSpecialists}
+            doctors={doctors}
             prefill={bookingPrefill}
             onCreateAppointment={handleCreateAppointment}
             onNavigate={handleNavigate}
           />
         )}
         {currentRoute === 'contact-us' && (
-          <ContactUsPage clinicInfo={state.clinicInfo} onSubmitEnquiry={handleSubmitEnquiry} />
+          <ContactUsPage clinicInfo={clinicInfo} onSubmitEnquiry={handleSubmitEnquiry} />
         )}
         {currentRoute === 'admin-dashboard' && (
           <AdminDashboardPage
-            clinicInfo={state.clinicInfo}
-            appointments={state.appointments}
-            enquiries={state.enquiries}
-            opdSchedule={state.opdSchedule}
-            visitingSpecialists={state.visitingSpecialists}
-            onUpdateAppointmentStatus={handleUpdateAppointmentStatus}
-            onUpdateOpdSlot={handleUpdateOpdSlot}
-            onUpdateVisitingSpeciality={handleUpdateVisitingSpeciality}
-            onUpdateClinicInfo={handleUpdateClinicInfo}
-            onResetDefaults={handleResetDefaults}
+            adminToken={adminToken}
+            onSetAdminToken={setAdminToken}
+            onPublicDataRefresh={refreshPublicData}
           />
         )}
       </main>
 
-      <Footer clinicInfo={state.clinicInfo} onNavigate={handleNavigate} />
+      <Footer clinicInfo={clinicInfo} onNavigate={handleNavigate} />
     </div>
   );
 }
