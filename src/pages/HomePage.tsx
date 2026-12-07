@@ -46,7 +46,7 @@ export function HomePage({
                 dentistry
               </span>
               <span className="font-label text-label-sm text-light-on-surface">
-                Advanced Dental Care. Trusted Specialist Consultations.
+                {clinicInfo.tagline || 'Transforming Oral Health & Aesthetics'}
               </span>
             </div>
 
@@ -90,9 +90,9 @@ export function HomePage({
                 className="text-left p-4 rounded-lg bg-light-surface-container-low border border-light-outline-variant hover:border-light-primary transition-colors duration-150"
               >
                 <p className="font-label text-label-sm text-light-primary">PRIMARY FOCUS</p>
-                <p className="font-title text-title-md text-muted-burgundy mt-1">Daily Dental OPD</p>
+                <p className="font-title text-title-md text-muted-burgundy mt-1">Daily &amp; Sunday Dental OPD</p>
                 <p className="font-body text-body-sm text-light-on-surface-variant mt-0.5">
-                  Comprehensive dental treatments available daily.
+                  Mon–Sat (8:30 AM–6 PM) &amp; Sunday OPD (9:00 AM–1:00 PM).
                 </p>
               </button>
 
@@ -101,7 +101,7 @@ export function HomePage({
                 onClick={() => onNavigate('visiting-specialists')}
                 className="text-left p-4 rounded-lg bg-light-surface-container-low border border-light-outline-variant hover:border-light-secondary transition-colors duration-150"
               >
-                <p className="font-label text-label-sm text-light-secondary">SHIJA HOSPITALS</p>
+                <p className="font-label text-label-sm text-light-secondary">MULTI-SPECIALITY OPD</p>
                 <p className="font-title text-title-md text-muted-burgundy mt-1">Visiting Specialist OPD</p>
                 <p className="font-body text-body-sm text-light-on-surface-variant mt-0.5">
                   6 medical specialities on fixed weekly days.
@@ -138,13 +138,13 @@ export function HomePage({
           </div>
           <div className="lg:col-span-7 flex flex-col gap-4">
             <h2 className="font-headline text-headline-lg-mobile lg:text-headline-lg text-muted-burgundy">
-              Dedicated Dental Excellence, Backed by Shija Hospitals
+              Dedicated Dental Excellence in Central Imphal
             </h2>
             <p className="font-body text-body-lg text-light-on-surface-variant text-pretty">
-              {clinicInfo.name} is an offsite city clinic associated with {clinicInfo.parentOrganization} in{' '}
-              {clinicInfo.cityLabel}. Designed around patient comfort and modern clinical hygiene, we bring daily
-              comprehensive dental care together with scheduled outpatient consultations by senior specialists from our
-              parent hospital.
+              {clinicInfo.name} is an independent multi-speciality dental hospital located at {clinicInfo.streetAddress},{' '}
+              {clinicInfo.cityLabel}. Equipped with 10 functional operating rooms, a dedicated implant suite, and
+              advanced 3D imaging, we bring daily dental care and scheduled visiting specialist consultations together under
+              one roof.
             </p>
             <div className="pt-2">
               <button
@@ -255,9 +255,9 @@ export function HomePage({
                   shield
                 </span>
               </div>
-              <h3 className="font-headline text-title-md text-muted-burgundy">Shija Hospitals Backing</h3>
+              <h3 className="font-headline text-title-md text-muted-burgundy">10 Functional Operating Rooms</h3>
               <p className="font-body text-body-sm text-light-on-surface-variant">
-                Clinical protocols and specialist support directly linked with Shija Hospitals &amp; Research Institute.
+                Full-scale dental hospital suites with a dedicated Implant Operating Room and conscious sedation.
               </p>
             </div>
 
@@ -267,9 +267,9 @@ export function HomePage({
                   cleaning_services
                 </span>
               </div>
-              <h3 className="font-headline text-title-md text-muted-burgundy">Strict Sterilization</h3>
+              <h3 className="font-headline text-title-md text-muted-burgundy">10 OTs &amp; Class-B Sterilization</h3>
               <p className="font-body text-body-sm text-light-on-surface-variant">
-                Multi-stage instrument autoclaving and infection-control workflows in every operatory.
+                10 operating rooms, dedicated Implant OT, CBCT/OPG/RVG imaging, and B-Class autoclave sterilization.
               </p>
             </div>
 
@@ -281,7 +281,7 @@ export function HomePage({
               </div>
               <h3 className="font-headline text-title-md text-muted-burgundy">Visiting Specialists</h3>
               <p className="font-body text-body-sm text-light-on-surface-variant">
-                Six core medical specialities available on fixed weekly days without travelling to the main campus.
+                Six core medical specialities consulting on fixed weekly days right at our Keishampat hospital.
               </p>
             </div>
 
@@ -300,7 +300,7 @@ export function HomePage({
         </div>
       </section>
 
-      {/* 5. Visiting Specialists from Shija Hospitals */}
+      {/* 5. Visiting Medical Specialists */}
       <section className="py-12 lg:py-16 px-5 sm:px-8 lg:px-10 max-w-7xl mx-auto">
         <div className="flex flex-wrap items-end justify-between gap-4 mb-10">
           <div className="flex flex-col gap-2">
@@ -308,10 +308,10 @@ export function HomePage({
               Fixed-Day Visiting Specialist OPD
             </span>
             <h2 className="font-headline text-headline-lg-mobile lg:text-headline-lg text-muted-burgundy">
-              Visiting Specialists from Shija Hospitals
+              Visiting Medical Specialists
             </h2>
             <p className="font-body text-body-md text-light-on-surface-variant max-w-prose">
-              Consultants from Shija Hospitals and Research Institute visit on fixed weekly days across six specialities.
+              Senior medical and surgical consultants hold scheduled weekly outpatient clinics across six specialities.
             </p>
           </div>
           <button
@@ -474,6 +474,11 @@ export function HomePage({
             <p className="font-body text-body-md text-light-on-surface-variant">
               {clinicInfo.streetAddress}, {clinicInfo.cityStateCountry}
             </p>
+            {clinicInfo.registrationNo && (
+              <p className="font-mono text-mono-sm text-light-on-surface-variant">
+                Reg No: {clinicInfo.registrationNo}
+              </p>
+            )}
           </div>
 
           <div className="flex flex-col gap-2">
@@ -481,6 +486,9 @@ export function HomePage({
               Clinic Hours &amp; Phone
             </span>
             <p className="font-body text-body-md text-light-on-surface">{clinicInfo.openingHours}</p>
+            {clinicInfo.sundayHours && (
+              <p className="font-body text-body-sm text-light-secondary font-medium">{clinicInfo.sundayHours}</p>
+            )}
             <a
               href={`tel:${clinicInfo.phone.replace(/[^+\d]/g, '')}`}
               className="font-mono text-mono-sm text-light-primary hover:underline tabular-nums"

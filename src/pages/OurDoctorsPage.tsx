@@ -9,8 +9,13 @@ interface OurDoctorsPageProps {
 
 export function OurDoctorsPage({ doctors, onNavigate }: OurDoctorsPageProps) {
   const [roleFilter, setRoleFilter] = useState<'All' | 'Dental Team' | 'Visiting Specialist'>('All');
+  const [specialityFilter, setSpecialityFilter] = useState<string>('All');
 
-  const filteredDoctors = doctors.filter((doc) => roleFilter === 'All' || doc.role === roleFilter);
+  const roleFiltered = doctors.filter((doc) => roleFilter === 'All' || doc.role === roleFilter);
+  const specialities = Array.from(new Set(roleFiltered.map((d) => d.speciality)));
+  const filteredDoctors = roleFiltered.filter(
+    (doc) => specialityFilter === 'All' || doc.speciality === specialityFilter
+  );
 
   return (
     <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10 py-12 lg:py-16 flex flex-col gap-10">
@@ -23,29 +28,48 @@ export function OurDoctorsPage({ doctors, onNavigate }: OurDoctorsPageProps) {
             Meet Our Doctors
           </h1>
           <p className="font-body text-body-lg text-light-on-surface-variant max-w-2xl">
-            Experienced resident dental surgeons paired with visiting senior medical consultants from Shija Hospitals
-            &amp; Research Institute.
+            Experienced dental clinicians and department specialists alongside visiting senior medical consultants at
+            ShijaCity Dental Hospital.
           </p>
         </div>
 
-        <div className="flex flex-wrap gap-2 p-1.5 rounded-lg bg-light-surface-container-lowest border border-light-outline-variant self-start">
-          {(['All', 'Dental Team', 'Visiting Specialist'] as const).map((role) => {
-            const active = roleFilter === role;
-            return (
-              <button
-                key={role}
-                type="button"
-                onClick={() => setRoleFilter(role)}
-                className={`px-3.5 py-2 rounded-md font-label text-label-sm transition-colors whitespace-nowrap ${
-                  active
-                    ? 'bg-light-primary text-light-on-primary'
-                    : 'text-light-on-surface-variant hover:text-light-primary'
-                }`}
-              >
-                {role === 'All' ? `All Doctors (${doctors.length})` : role}
-              </button>
-            );
-          })}
+        <div className="flex flex-col sm:flex-row sm:items-center gap-3 self-start">
+          <div className="flex flex-wrap gap-2 p-1.5 rounded-lg bg-light-surface-container-lowest border border-light-outline-variant">
+            {(['All', 'Dental Team', 'Visiting Specialist'] as const).map((role) => {
+              const active = roleFilter === role;
+              return (
+                <button
+                  key={role}
+                  type="button"
+                  onClick={() => {
+                    setRoleFilter(role);
+                    setSpecialityFilter('All');
+                  }}
+                  className={`px-3.5 py-2 rounded-md font-label text-label-sm transition-colors whitespace-nowrap ${
+                    active
+                      ? 'bg-light-primary text-light-on-primary'
+                      : 'text-light-on-surface-variant hover:text-light-primary'
+                  }`}
+                >
+                  {role === 'All' ? `All Doctors (${doctors.length})` : role}
+                </button>
+              );
+            })}
+          </div>
+
+          <select
+            aria-label="Filter by department or speciality"
+            value={specialityFilter}
+            onChange={(e) => setSpecialityFilter(e.target.value)}
+            className="px-3.5 py-2.5 rounded-lg bg-light-surface-container-lowest border border-light-outline-variant font-label text-label-sm text-light-on-surface focus:outline-none focus:border-light-primary"
+          >
+            <option value="All">All Departments ({roleFiltered.length})</option>
+            {specialities.map((spec) => (
+              <option key={spec} value={spec}>
+                {spec}
+              </option>
+            ))}
+          </select>
         </div>
       </div>
 

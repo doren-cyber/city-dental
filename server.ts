@@ -123,12 +123,6 @@ export async function createApp() {
       return;
     }
 
-    const dayIndex = new Date(`${preferredDate}T00:00:00`).getDay();
-    if (dayIndex === 0) {
-      res.status(400).json({ error: 'The clinic is closed on Sundays. Please choose a Monday–Saturday date.' });
-      return;
-    }
-
     const randomDigits = Math.floor(100 + Math.random() * 900);
     const created: AppointmentRequest = createAppointment({
       id: `apt-${Date.now()}-${randomDigits}`,
@@ -307,18 +301,25 @@ export async function createApp() {
   app.put('/api/admin/clinic', requireAdminAuth, (req, res) => {
     const current = getClinicInfo();
     const body = (req.body ?? {}) as Record<string, unknown>;
+    const equippedWith = Array.isArray(body.equippedWith)
+      ? body.equippedWith.map((item) => sanitizeText(item, 200)).filter(Boolean)
+      : current.equippedWith;
     const updated: ClinicInfo = {
       name: sanitizeText(body.name, 120) || current.name,
       shortName: sanitizeText(body.shortName, 80) || current.shortName,
       cityLabel: sanitizeText(body.cityLabel, 80) || current.cityLabel,
+      tagline: sanitizeText(body.tagline, 160) || current.tagline,
+      registrationNo: sanitizeText(body.registrationNo, 80) || current.registrationNo,
       parentOrganization: sanitizeText(body.parentOrganization, 160) || current.parentOrganization,
       streetAddress: sanitizeText(body.streetAddress, 160) || current.streetAddress,
       cityStateCountry: sanitizeText(body.cityStateCountry, 160) || current.cityStateCountry,
       landmark: sanitizeText(body.landmark, 160) || current.landmark,
       openingHours: sanitizeText(body.openingHours, 120) || current.openingHours,
+      sundayHours: sanitizeText(body.sundayHours, 120) || current.sundayHours,
       phone: sanitizeText(body.phone, 40) || current.phone,
       whatsapp: sanitizeText(body.whatsapp, 30).replace(/[^\d]/g, '') || current.whatsapp,
       email: sanitizeText(body.email, 120) || current.email,
+      equippedWith: equippedWith && equippedWith.length > 0 ? equippedWith : current.equippedWith,
     };
     res.json({ clinicInfo: updateClinicInfo(updated) });
   });

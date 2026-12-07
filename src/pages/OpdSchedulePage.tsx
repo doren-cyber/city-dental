@@ -6,7 +6,46 @@ interface OpdSchedulePageProps {
   onNavigate: (route: PageRoute, prefill?: BookingPrefill) => void;
 }
 
-const DAY_FILTERS = ['All Days', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'] as const;
+const DAY_FILTERS = [
+  'All Days',
+  'Monday',
+  'Tuesday',
+  'Wednesday',
+  'Thursday',
+  'Friday',
+  'Saturday',
+  'Sunday',
+] as const;
+
+function matchesSlotDay(slotDays: string, targetDay: (typeof DAY_FILTERS)[number]): boolean {
+  if (targetDay === 'All Days') return true;
+  const d = slotDays.toLowerCase();
+
+  if (targetDay === 'Sunday') {
+    return d.includes('sunday') || d === 'all days';
+  }
+
+  if (targetDay === 'Friday' && (d.includes('friday off') || d.includes('fri off'))) return false;
+  if (targetDay === 'Thursday' && (d.includes('thur off') || d.includes('thursday off'))) return false;
+  if (targetDay === 'Tuesday' && (d.includes('tues off') || d.includes('tuesday off'))) return false;
+  if (targetDay === 'Saturday' && (d.includes('sat off') || d.includes('saturday off'))) return false;
+
+  if (
+    d.includes('all days') ||
+    d.includes('mon to sat') ||
+    d.includes('mon – sat') ||
+    d.includes('monday – saturday')
+  ) {
+    return true;
+  }
+
+  if (d.includes('mon to fri')) {
+    return targetDay !== 'Saturday';
+  }
+
+  const shortToken = targetDay.slice(0, 3).toLowerCase();
+  return d.includes(targetDay.toLowerCase()) || d.includes(shortToken);
+}
 
 export function OpdSchedulePage({ opdSchedule, onNavigate }: OpdSchedulePageProps) {
   const [departmentFilter, setDepartmentFilter] = useState<'All' | 'Daily Dental OPD' | 'Visiting Specialist OPD'>(
@@ -16,10 +55,7 @@ export function OpdSchedulePage({ opdSchedule, onNavigate }: OpdSchedulePageProp
 
   const filteredSlots = opdSchedule.filter((slot) => {
     const matchesDept = departmentFilter === 'All' || slot.department === departmentFilter;
-    const matchesDay =
-      dayFilter === 'All Days' ||
-      slot.days.toLowerCase().includes(dayFilter.toLowerCase()) ||
-      slot.days.toLowerCase().includes('monday – saturday');
+    const matchesDay = matchesSlotDay(slot.days, dayFilter);
     return matchesDept && matchesDay;
   });
 
@@ -34,8 +70,8 @@ export function OpdSchedulePage({ opdSchedule, onNavigate }: OpdSchedulePageProp
             OPD Schedule
           </h1>
           <p className="font-body text-body-lg text-light-on-surface-variant max-w-2xl">
-            Daily Dental OPD runs Monday through Saturday. Visiting Specialists from Shija Hospitals consult on fixed
-            weekly days.
+            General Dentistry runs all days (Mon–Sat: 8:30 AM–6:00 PM; Sunday OPD: 9:00 AM–1:00 PM). Specialist dental
+            departments and Visiting Medical Specialists consult on scheduled weekly days.
           </p>
         </div>
 
@@ -159,8 +195,8 @@ export function OpdSchedulePage({ opdSchedule, onNavigate }: OpdSchedulePageProp
       </div>
 
       <p className="font-body text-body-sm text-light-on-surface-variant">
-        Note: Shija City Dental Hospitals remains closed on Sundays and declared public holidays. Emergency dental
-        stabilization referrals are routed to Shija Hospitals Main Campus, Langol.
+        Sunday OPD timing: 9:00 AM to 1:00 PM (General Dentistry &amp; acute dental care). For urgent surgical or dental
+        assistance during hospital hours, please call our front desk directly.
       </p>
     </div>
   );

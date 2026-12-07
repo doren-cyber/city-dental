@@ -1,6 +1,6 @@
 {
   "name": "Shija City Dental Hospitals",
-  "description": "Shija City Dental Hospitals — Offsite dental clinic and visiting specialist outpatient center of Shija Hospitals & Research Institute in Imphal, Manipur.",
+  "description": "ShijaCity Dental Hospital Pvt. Ltd. — Independent multi-speciality dental hospital & outpatient center in Imphal, Manipur.",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }

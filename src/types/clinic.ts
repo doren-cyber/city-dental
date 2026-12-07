@@ -17,14 +17,18 @@ export interface ClinicInfo {
   name: string;
   shortName: string;
   cityLabel: string;
+  tagline?: string;
+  registrationNo?: string;
   parentOrganization: string;
   streetAddress: string;
   cityStateCountry: string;
   landmark: string;
   openingHours: string;
+  sundayHours?: string;
   phone: string;
   whatsapp: string;
   email: string;
+  equippedWith?: string[];
 }
 
 export interface DentalService {

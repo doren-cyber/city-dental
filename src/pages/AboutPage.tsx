@@ -1,4 +1,4 @@
-import { STITCH_IMAGES } from '../data/clinicData';
+import { OFFICIAL_EQUIPMENT_LIST, STITCH_IMAGES } from '../data/clinicData';
 import { ImageWithFallback } from '../components/ImageWithFallback';
 import { BookingPrefill, ClinicInfo, PageRoute } from '../types/clinic';
 
@@ -8,6 +8,11 @@ interface AboutPageProps {
 }
 
 export function AboutPage({ clinicInfo, onNavigate }: AboutPageProps) {
+  const equipmentList =
+    clinicInfo.equippedWith && clinicInfo.equippedWith.length > 0
+      ? clinicInfo.equippedWith
+      : OFFICIAL_EQUIPMENT_LIST;
+
   return (
     <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10 py-12 lg:py-16 flex flex-col gap-12">
       {/* Page Intro */}
@@ -20,13 +25,18 @@ export function AboutPage({ clinicInfo, onNavigate }: AboutPageProps) {
             Hospital-Grade Dental &amp; Specialist Care in Central Imphal
           </h1>
           <p className="font-body text-body-lg text-light-on-surface-variant text-pretty">
-            {clinicInfo.name} brings the trusted clinical governance of {clinicInfo.parentOrganization} into an
-            accessible city outpatient center at {clinicInfo.streetAddress}.
+            {clinicInfo.name} is an independent full-service dental hospital and multi-speciality outpatient center at{' '}
+            {clinicInfo.streetAddress}, {clinicInfo.cityStateCountry}.
           </p>
           <p className="font-body text-body-md text-light-on-surface-variant text-pretty">
-            Our dual-care model pairs full-time dental clinicians with scheduled visiting senior medical consultants so
-            families receive coordinated dental treatments and medical consultations under one calm roof.
+            Our clinical model pairs specialized dental departments with scheduled visiting senior medical consultants so
+            families receive comprehensive dental and medical outpatient care under one calm roof.
           </p>
+          {clinicInfo.registrationNo && (
+            <p className="font-mono text-mono-sm text-light-primary">
+              Reg No: {clinicInfo.registrationNo}
+            </p>
+          )}
           <div className="flex flex-wrap gap-3 pt-2">
             <button
               type="button"
@@ -92,13 +102,42 @@ export function AboutPage({ clinicInfo, onNavigate }: AboutPageProps) {
             <span className="material-symbols-outlined text-headline-md text-light-secondary" aria-hidden="true">
               hub
             </span>
-            <h3 className="font-headline text-title-lg text-muted-burgundy">Integrated Shija Referral</h3>
+            <h3 className="font-headline text-title-lg text-muted-burgundy">Multi-Speciality Coordination</h3>
             <p className="font-body text-body-md text-light-on-surface-variant">
-              Patients needing advanced inpatient maxillofacial surgery, cardiac intervention, or tertiary diagnostics are
-              seamlessly coordinated with Shija Hospitals, Langol.
+              Pre-procedure cardiac and medical fitness clearances, conscious sedation support, and specialist outpatient
+              consultations coordinated smoothly on-site.
             </p>
           </div>
         </div>
+      </section>
+
+      {/* Equipped With Section (Official Clinical Infrastructure) */}
+      <section className="p-6 sm:p-8 lg:p-10 rounded-xl bg-light-surface-container-lowest border border-light-outline-variant shadow-sm flex flex-col gap-6">
+        <div className="flex flex-col gap-1.5">
+          <span className="font-label text-label-sm text-light-primary uppercase tracking-wider">
+            Clinical Infrastructure &amp; Diagnostics
+          </span>
+          <h2 className="font-headline text-headline-lg-mobile lg:text-headline-lg text-muted-burgundy">
+            Equipped With
+          </h2>
+          <p className="font-body text-body-md text-light-on-surface-variant max-w-prose">
+            Advanced surgical, microscopic, 3D radiographic, and sterilization infrastructure at {clinicInfo.name}.
+          </p>
+        </div>
+
+        <ol className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+          {equipmentList.map((item, idx) => (
+            <li
+              key={item}
+              className="p-4 rounded-lg bg-light-surface-container-low border border-light-outline-variant flex items-start gap-3"
+            >
+              <span className="w-7 h-7 rounded-full bg-light-primary text-light-on-primary font-mono text-mono-sm flex items-center justify-center shrink-0 tabular-nums">
+                {idx + 1}
+              </span>
+              <span className="font-body text-body-md text-light-on-surface">{item}</span>
+            </li>
+          ))}
+        </ol>
       </section>
 
       {/* Facility Equipment Showcase */}
@@ -120,21 +159,21 @@ export function AboutPage({ clinicInfo, onNavigate }: AboutPageProps) {
             Designed to Ease Dental Anxiety
           </h2>
           <p className="font-body text-body-md text-light-on-surface-variant">
-            From warm acoustic interiors to clear pre-treatment cost and procedure explanations, we make sure every adult
-            and child feels heard, comfortable, and informed throughout their visit.
+            From warm acoustic interiors and conscious sedation support to clear pre-treatment cost and procedure
+            explanations, we make sure every adult and child feels heard, comfortable, and informed throughout their visit.
           </p>
           <div className="grid grid-cols-2 sm:grid-cols-3 gap-4 pt-2">
             <div className="p-4 rounded-lg bg-light-surface-container-lowest border border-light-outline-variant">
               <p className="font-headline text-headline-md text-light-primary tabular-nums">10</p>
-              <p className="font-body text-body-sm text-light-on-surface-variant">Dental Specialities</p>
+              <p className="font-body text-body-sm text-light-on-surface-variant">Operating Rooms</p>
             </div>
             <div className="p-4 rounded-lg bg-light-surface-container-lowest border border-light-outline-variant">
-              <p className="font-headline text-headline-md text-light-secondary tabular-nums">6</p>
-              <p className="font-body text-body-sm text-light-on-surface-variant">Visiting Specialities</p>
+              <p className="font-headline text-headline-md text-light-secondary tabular-nums">8</p>
+              <p className="font-body text-body-sm text-light-on-surface-variant">Dental Departments</p>
             </div>
             <div className="p-4 rounded-lg bg-light-surface-container-lowest border border-light-outline-variant">
-              <p className="font-headline text-headline-md text-muted-burgundy tabular-nums">6 Days</p>
-              <p className="font-body text-body-sm text-light-on-surface-variant">Weekly Dental OPD</p>
+              <p className="font-headline text-headline-md text-muted-burgundy tabular-nums">7 Days</p>
+              <p className="font-body text-body-sm text-light-on-surface-variant">Sun OPD 9 AM – 1 PM</p>
             </div>
           </div>
         </div>

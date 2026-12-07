@@ -46,14 +46,18 @@ db.exec(`
     name TEXT NOT NULL,
     short_name TEXT NOT NULL,
     city_label TEXT NOT NULL,
+    tagline TEXT NOT NULL DEFAULT '',
+    registration_no TEXT NOT NULL DEFAULT '',
     parent_organization TEXT NOT NULL,
     street_address TEXT NOT NULL,
     city_state_country TEXT NOT NULL,
     landmark TEXT NOT NULL,
     opening_hours TEXT NOT NULL,
+    sunday_hours TEXT NOT NULL DEFAULT '',
     phone TEXT NOT NULL,
     whatsapp TEXT NOT NULL,
-    email TEXT NOT NULL
+    email TEXT NOT NULL,
+    equipped_with_json TEXT NOT NULL DEFAULT '[]'
   );
 
   CREATE TABLE IF NOT EXISTS dental_services (
@@ -144,7 +148,170 @@ db.exec(`
     password_hash TEXT NOT NULL,
     updated_at TEXT NOT NULL
   );
+
+  CREATE TABLE IF NOT EXISTS seed_meta (
+    key TEXT PRIMARY KEY,
+    value TEXT NOT NULL
+  );
 `);
+
+function ensureClinicInfoColumns() {
+  const cols = db.prepare('PRAGMA table_info(clinic_info)').all() as Array<{ name: string }>;
+  const existing = new Set(cols.map((c) => c.name));
+  const missing: Array<[string, string]> = [
+    ['tagline', "TEXT NOT NULL DEFAULT ''"],
+    ['registration_no', "TEXT NOT NULL DEFAULT ''"],
+    ['sunday_hours', "TEXT NOT NULL DEFAULT ''"],
+    ['equipped_with_json', "TEXT NOT NULL DEFAULT '[]'"],
+  ];
+  for (const [col, def] of missing) {
+    if (!existing.has(col)) {
+      db.exec(`ALTER TABLE clinic_info ADD COLUMN ${col} ${def}`);
+    }
+  }
+}
+
+ensureClinicInfoColumns();
+
+function insertSeedCatalog(includeAppointments = false) {
+  db.prepare(
+    `INSERT INTO clinic_info (
+      id, name, short_name, city_label, tagline, registration_no, parent_organization,
+      street_address, city_state_country, landmark, opening_hours, sunday_hours,
+      phone, whatsapp, email, equipped_with_json
+    ) VALUES (1, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
+  ).run(
+    SEED_CLINIC_INFO.name,
+    SEED_CLINIC_INFO.shortName,
+    SEED_CLINIC_INFO.cityLabel,
+    SEED_CLINIC_INFO.tagline ?? '',
+    SEED_CLINIC_INFO.registrationNo ?? '',
+    SEED_CLINIC_INFO.parentOrganization,
+    SEED_CLINIC_INFO.streetAddress,
+    SEED_CLINIC_INFO.cityStateCountry,
+    SEED_CLINIC_INFO.landmark,
+    SEED_CLINIC_INFO.openingHours,
+    SEED_CLINIC_INFO.sundayHours ?? '',
+    SEED_CLINIC_INFO.phone,
+    SEED_CLINIC_INFO.whatsapp,
+    SEED_CLINIC_INFO.email,
+    JSON.stringify(SEED_CLINIC_INFO.equippedWith ?? [])
+  );
+
+  const svcStmt = db.prepare(
+    `INSERT INTO dental_services (
+      id, title, category, short_description, detailed_description,
+      procedures_json, duration, icon, image_url, featured, sort_order
+    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
+  );
+  SEED_DENTAL_SERVICES.forEach((s, index) => {
+    svcStmt.run(
+      s.id,
+      s.title,
+      s.category,
+      s.shortDescription,
+      s.detailedDescription,
+      JSON.stringify(s.procedures),
+      s.duration,
+      s.icon,
+      s.imageUrl ?? null,
+      s.featured ? 1 : 0,
+      index
+    );
+  });
+
+  const specStmt = db.prepare(
+    `INSERT INTO visiting_specialists (
+      id, speciality, icon, weekly_day, timings, consultant_name,
+      qualification, parent_department, focus_areas_json, active, sort_order
+    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
+  );
+  SEED_VISITING_SPECIALISTS.forEach((sp, index) => {
+    specStmt.run(
+      sp.id,
+      sp.speciality,
+      sp.icon,
+      sp.weeklyDay,
+      sp.timings,
+      sp.consultantName,
+      sp.qualification,
+      sp.parentDepartment,
+      JSON.stringify(sp.focusAreas),
+      sp.active ? 1 : 0,
+      index
+    );
+  });
+
+  const opdStmt = db.prepare(
+    `INSERT INTO opd_schedule (
+      id, title, department, team_or_doctor, days, timings, room_or_unit, is_active, sort_order
+    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`
+  );
+  SEED_OPD_SCHEDULE.forEach((slot, index) => {
+    opdStmt.run(
+      slot.id,
+      slot.title,
+      slot.department,
+      slot.teamOrDoctor,
+      slot.days,
+      slot.timings,
+      slot.roomOrUnit,
+      slot.isActive ? 1 : 0,
+      index
+    );
+  });
+
+  const docStmt = db.prepare(
+    `INSERT INTO doctors (
+      id, name, role, qualification, speciality, schedule_summary,
+      experience, languages_json, image_url, bio, sort_order
+    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
+  );
+  SEED_DOCTORS.forEach((doc, index) => {
+    docStmt.run(
+      doc.id,
+      doc.name,
+      doc.role,
+      doc.qualification,
+      doc.speciality,
+      doc.scheduleSummary,
+      doc.experience,
+      JSON.stringify(doc.languages),
+      doc.imageUrl,
+      doc.bio,
+      index
+    );
+  });
+
+  if (includeAppointments) {
+    const aptStmt = db.prepare(
+      `INSERT INTO appointments (
+        id, reference_code, type, service_or_speciality, preferred_doctor,
+        preferred_date, preferred_time_slot, patient_name, patient_age,
+        patient_gender, phone, email, notes, status, created_at
+      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
+    );
+    SEED_APPOINTMENTS.forEach((a) => {
+      aptStmt.run(
+        a.id,
+        a.referenceCode,
+        a.type,
+        a.serviceOrSpeciality,
+        a.preferredDoctor,
+        a.preferredDate,
+        a.preferredTimeSlot,
+        a.patientName,
+        a.patientAge,
+        a.patientGender,
+        a.phone,
+        a.email,
+        a.notes,
+        a.status,
+        a.createdAt
+      );
+    });
+  }
+}
 
 function seedCatalogIfEmpty(forceReset = false) {
   if (forceReset) {
@@ -157,27 +324,38 @@ function seedCatalogIfEmpty(forceReset = false) {
       DELETE FROM appointments;
       DELETE FROM enquiries;
     `);
+    insertSeedCatalog(true);
+    db.prepare('INSERT OR REPLACE INTO seed_meta (key, value) VALUES (?, ?)').run(
+      'independent_unit_v3',
+      new Date().toISOString()
+    );
+    return;
   }
 
   const clinicCount = (db.prepare('SELECT COUNT(*) AS cnt FROM clinic_info').get() as { cnt: number }).cnt;
   if (clinicCount === 0) {
     db.prepare(
       `INSERT INTO clinic_info (
-        id, name, short_name, city_label, parent_organization,
-        street_address, city_state_country, landmark, opening_hours, phone, whatsapp, email
-      ) VALUES (1, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
+        id, name, short_name, city_label, tagline, registration_no, parent_organization,
+        street_address, city_state_country, landmark, opening_hours, sunday_hours,
+        phone, whatsapp, email, equipped_with_json
+      ) VALUES (1, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
     ).run(
       SEED_CLINIC_INFO.name,
       SEED_CLINIC_INFO.shortName,
       SEED_CLINIC_INFO.cityLabel,
+      SEED_CLINIC_INFO.tagline ?? '',
+      SEED_CLINIC_INFO.registrationNo ?? '',
       SEED_CLINIC_INFO.parentOrganization,
       SEED_CLINIC_INFO.streetAddress,
       SEED_CLINIC_INFO.cityStateCountry,
       SEED_CLINIC_INFO.landmark,
       SEED_CLINIC_INFO.openingHours,
+      SEED_CLINIC_INFO.sundayHours ?? '',
       SEED_CLINIC_INFO.phone,
       SEED_CLINIC_INFO.whatsapp,
-      SEED_CLINIC_INFO.email
+      SEED_CLINIC_INFO.email,
+      JSON.stringify(SEED_CLINIC_INFO.equippedWith ?? [])
     );
   }
 
@@ -307,77 +485,86 @@ function seedCatalogIfEmpty(forceReset = false) {
       );
     });
   }
+  const synced = db.prepare('SELECT value FROM seed_meta WHERE key = ?').get('independent_unit_v3') as
+    | { value: string }
+    | undefined;
+  if (!synced) {
+    db.exec(`
+      DELETE FROM clinic_info;
+      DELETE FROM dental_services;
+      DELETE FROM visiting_specialists;
+      DELETE FROM opd_schedule;
+      DELETE FROM doctors;
+    `);
+    insertSeedCatalog(false);
+    db.prepare('INSERT OR REPLACE INTO seed_meta (key, value) VALUES (?, ?)').run(
+      'independent_unit_v3',
+      new Date().toISOString()
+    );
+  }
 }
 
 seedCatalogIfEmpty(false);
 
 export function resetAllData(): void {
   seedCatalogIfEmpty(true);
-  // Restore sample appointments after reset
-  const stmt = db.prepare(
-    `INSERT INTO appointments (
-      id, reference_code, type, service_or_speciality, preferred_doctor,
-      preferred_date, preferred_time_slot, patient_name, patient_age,
-      patient_gender, phone, email, notes, status, created_at
-    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
-  );
-  SEED_APPOINTMENTS.forEach((a) => {
-    stmt.run(
-      a.id,
-      a.referenceCode,
-      a.type,
-      a.serviceOrSpeciality,
-      a.preferredDoctor,
-      a.preferredDate,
-      a.preferredTimeSlot,
-      a.patientName,
-      a.patientAge,
-      a.patientGender,
-      a.phone,
-      a.email,
-      a.notes,
-      a.status,
-      a.createdAt
-    );
-  });
 }
 
 export function getClinicInfo(): ClinicInfo {
   const row = db.prepare('SELECT * FROM clinic_info WHERE id = 1').get() as Record<string, string>;
+  let equippedWith: string[] = SEED_CLINIC_INFO.equippedWith ?? [];
+  if (row.equipped_with_json) {
+    try {
+      const parsed = JSON.parse(row.equipped_with_json);
+      if (Array.isArray(parsed) && parsed.length > 0) {
+        equippedWith = parsed.map((item) => String(item));
+      }
+    } catch {
+      // Keep default equipment list
+    }
+  }
   return {
     name: row.name,
     shortName: row.short_name,
     cityLabel: row.city_label,
+    tagline: row.tagline || SEED_CLINIC_INFO.tagline,
+    registrationNo: row.registration_no || SEED_CLINIC_INFO.registrationNo,
     parentOrganization: row.parent_organization,
     streetAddress: row.street_address,
     cityStateCountry: row.city_state_country,
     landmark: row.landmark,
     openingHours: row.opening_hours,
+    sundayHours: row.sunday_hours || SEED_CLINIC_INFO.sundayHours,
     phone: row.phone,
     whatsapp: row.whatsapp,
     email: row.email,
+    equippedWith,
   };
 }
 
 export function updateClinicInfo(info: ClinicInfo): ClinicInfo {
   db.prepare(
     `UPDATE clinic_info SET
-      name = ?, short_name = ?, city_label = ?, parent_organization = ?,
-      street_address = ?, city_state_country = ?, landmark = ?,
-      opening_hours = ?, phone = ?, whatsapp = ?, email = ?
+      name = ?, short_name = ?, city_label = ?, tagline = ?, registration_no = ?,
+      parent_organization = ?, street_address = ?, city_state_country = ?, landmark = ?,
+      opening_hours = ?, sunday_hours = ?, phone = ?, whatsapp = ?, email = ?, equipped_with_json = ?
      WHERE id = 1`
   ).run(
     info.name,
     info.shortName,
     info.cityLabel,
+    info.tagline ?? '',
+    info.registrationNo ?? '',
     info.parentOrganization,
     info.streetAddress,
     info.cityStateCountry,
     info.landmark,
     info.openingHours,
+    info.sundayHours ?? '',
     info.phone,
     info.whatsapp,
-    info.email
+    info.email,
+    JSON.stringify(info.equippedWith ?? SEED_CLINIC_INFO.equippedWith ?? [])
   );
   return getClinicInfo();
 }

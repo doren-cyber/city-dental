@@ -25,11 +25,18 @@ export function Footer({ clinicInfo, onNavigate }: FooterProps) {
             <span className="font-headline text-title-lg text-muted-burgundy">{clinicInfo.name}</span>
           </div>
           <p className="font-body text-body-sm text-light-on-surface-variant max-w-md">
-            An offsite clinic associated with {clinicInfo.parentOrganization}, {clinicInfo.cityLabel}.
-            &ldquo;Advanced Dental Care. Trusted Specialist Consultations.&rdquo;
+            {clinicInfo.tagline
+              ? `“${clinicInfo.tagline}” — `
+              : ''}
+            Independent multi-speciality dental hospital &amp; outpatient care center in {clinicInfo.cityLabel}.
           </p>
           <p className="font-body text-body-sm text-light-on-surface-variant">
             {clinicInfo.streetAddress}, {clinicInfo.cityStateCountry}
+            {clinicInfo.registrationNo ? ` · Reg No: ${clinicInfo.registrationNo}` : ''}
+          </p>
+          <p className="font-body text-body-sm text-light-on-surface-variant">
+            {clinicInfo.openingHours}
+            {clinicInfo.sundayHours ? ` · ${clinicInfo.sundayHours}` : ''}
           </p>
         </div>
 
@@ -102,7 +109,8 @@ export function Footer({ clinicInfo, onNavigate }: FooterProps) {
       </div>
 
       <div className="border-t border-light-outline-variant py-4 px-5 sm:px-8 lg:px-10 text-center font-body text-body-sm text-light-on-surface-variant">
-        {clinicInfo.name} &middot; {clinicInfo.cityLabel} &middot; Associated with {clinicInfo.parentOrganization}
+        {clinicInfo.name} &middot; {clinicInfo.streetAddress}, {clinicInfo.cityLabel}
+        {clinicInfo.registrationNo ? ` · Reg No: ${clinicInfo.registrationNo}` : ''}
       </div>
     </footer>
   );

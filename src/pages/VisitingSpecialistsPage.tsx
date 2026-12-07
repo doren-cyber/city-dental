@@ -15,14 +15,14 @@ export function VisitingSpecialistsPage({
       <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
         <div className="flex flex-col gap-2">
           <span className="font-label text-label-sm text-light-secondary uppercase tracking-wider">
-            Shija Hospitals &amp; Research Institute Outreach
+            Scheduled Multi-Speciality Outpatient Clinics
           </span>
           <h1 className="font-headline text-headline-lg-mobile lg:text-display-lg text-muted-burgundy text-balance">
-            Visiting Specialists from Shija Hospitals
+            Visiting Medical Specialists
           </h1>
           <p className="font-body text-body-lg text-light-on-surface-variant max-w-2xl">
-            Senior medical and surgical consultants from our parent hospital consult on fixed weekly days right here in
-            central Imphal.
+            Senior medical and surgical consultants hold scheduled outpatient clinics on fixed weekly days at ShijaCity
+            Dental Hospital in central Imphal.
           </p>
         </div>
 

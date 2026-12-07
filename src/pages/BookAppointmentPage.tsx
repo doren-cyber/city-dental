@@ -24,11 +24,17 @@ interface BookAppointmentPageProps {
 }
 
 const TIME_SLOTS_DENTAL = [
-  '09:30 AM – 10:30 AM',
-  '10:30 AM – 11:30 AM',
-  '11:30 AM – 12:30 PM',
-  '02:30 PM – 03:30 PM',
-  '04:00 PM – 05:00 PM',
+  '09:00 AM – 10:30 AM',
+  '10:30 AM – 12:00 PM',
+  '12:00 PM – 01:30 PM',
+  '02:30 PM – 04:00 PM',
+  '04:00 PM – 05:30 PM',
+];
+
+const TIME_SLOTS_SUNDAY = [
+  '09:00 AM – 10:30 AM',
+  '10:30 AM – 12:00 PM',
+  '12:00 PM – 01:00 PM',
 ];
 
 const TIME_SLOTS_SPECIALIST = [
@@ -133,11 +139,6 @@ export function BookAppointmentPage({
       setFormError('Please choose a preferred appointment date.');
       return;
     }
-    const selectedDayIndex = new Date(`${preferredDate}T00:00:00`).getDay();
-    if (selectedDayIndex === 0) {
-      setFormError('The clinic is closed on Sundays. Please choose a Monday–Saturday date.');
-      return;
-    }
 
     setSubmitting(true);
     try {
@@ -183,6 +184,19 @@ export function BookAppointmentPage({
       setLookupLoading(false);
     }
   };
+
+  const isSundayDate = Boolean(preferredDate && new Date(`${preferredDate}T00:00:00`).getDay() === 0);
+  const timeSlots = isSundayDate
+    ? TIME_SLOTS_SUNDAY
+    : type === 'dental'
+      ? TIME_SLOTS_DENTAL
+      : TIME_SLOTS_SPECIALIST;
+
+  useEffect(() => {
+    if (!timeSlots.includes(preferredTimeSlot)) {
+      setPreferredTimeSlot(timeSlots[0]);
+    }
+  }, [isSundayDate, type]);
 
   if (confirmedBooking) {
     return (
@@ -271,8 +285,6 @@ export function BookAppointmentPage({
     );
   }
 
-  const timeSlots = type === 'dental' ? TIME_SLOTS_DENTAL : TIME_SLOTS_SPECIALIST;
-
   return (
     <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10 py-12 lg:py-16 grid grid-cols-1 lg:grid-cols-12 gap-10">
       <div className="lg:col-span-8">
@@ -313,7 +325,7 @@ export function BookAppointmentPage({
                 <div>
                   <p className="font-title text-title-md text-muted-burgundy">Daily Dental OPD</p>
                   <p className="font-body text-body-sm text-light-on-surface-variant">
-                    Mon – Sat &middot; Fillings, RCT, Implants, Orthodontics
+                    Mon – Sat (8:30 AM – 6 PM) &amp; Sun (9 AM – 1 PM)
                   </p>
                 </div>
               </button>
@@ -333,7 +345,7 @@ export function BookAppointmentPage({
                 <div>
                   <p className="font-title text-title-md text-muted-burgundy">Visiting Specialist OPD</p>
                   <p className="font-body text-body-sm text-light-on-surface-variant">
-                    Fixed Weekly Days &middot; Shija Hospitals Consultants
+                    Fixed Weekly Days &middot; Multi-Speciality Consultants
                   </p>
                 </div>
               </button>
@@ -413,7 +425,7 @@ export function BookAppointmentPage({
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
               <label htmlFor="preferred-date" className="block font-label text-label-sm text-muted-burgundy mb-1.5">
-                Preferred Date (Mon – Sat)
+                Preferred Date (Mon – Sun)
               </label>
               <input
                 id="preferred-date"
@@ -444,6 +456,15 @@ export function BookAppointmentPage({
               </select>
             </div>
           </div>
+
+          {isSundayDate && (
+            <div className="p-3.5 rounded-lg bg-light-surface-container-low border border-light-outline-variant flex items-center gap-2.5 font-body text-body-sm text-light-secondary">
+              <span className="material-symbols-outlined text-title-md" aria-hidden="true">
+                schedule
+              </span>
+              <span>Sunday OPD timing is 9:00 AM to 1:00 PM (General Dentistry &amp; acute dental care).</span>
+            </div>
+          )}
 
           {/* Step 4: Patient Details */}
           <div className="pt-2 border-t border-light-outline-variant flex flex-col gap-4">

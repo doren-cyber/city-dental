@@ -1114,6 +1114,24 @@ export function AdminDashboardPage({
           className="p-6 rounded-xl bg-light-surface-container-lowest border border-light-outline-variant grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-4xl"
         >
           <div>
+            <label className="block font-label text-label-sm text-muted-burgundy mb-1.5">Tagline</label>
+            <input
+              type="text"
+              value={clinicDraft.tagline ?? ''}
+              onChange={(e) => setClinicDraft({ ...clinicDraft, tagline: e.target.value })}
+              className="w-full px-3.5 py-2.5 rounded-md bg-light-surface border border-light-outline-variant font-body text-body-md"
+            />
+          </div>
+          <div>
+            <label className="block font-label text-label-sm text-muted-burgundy mb-1.5">Registration No.</label>
+            <input
+              type="text"
+              value={clinicDraft.registrationNo ?? ''}
+              onChange={(e) => setClinicDraft({ ...clinicDraft, registrationNo: e.target.value })}
+              className="w-full px-3.5 py-2.5 rounded-md bg-light-surface border border-light-outline-variant font-mono text-mono-sm"
+            />
+          </div>
+          <div>
             <label className="block font-label text-label-sm text-muted-burgundy mb-1.5">Street Address</label>
             <input
               type="text"
@@ -1137,6 +1155,15 @@ export function AdminDashboardPage({
               type="text"
               value={clinicDraft.openingHours}
               onChange={(e) => setClinicDraft({ ...clinicDraft, openingHours: e.target.value })}
+              className="w-full px-3.5 py-2.5 rounded-md bg-light-surface border border-light-outline-variant font-body text-body-md"
+            />
+          </div>
+          <div>
+            <label className="block font-label text-label-sm text-muted-burgundy mb-1.5">Sunday OPD Hours</label>
+            <input
+              type="text"
+              value={clinicDraft.sundayHours ?? ''}
+              onChange={(e) => setClinicDraft({ ...clinicDraft, sundayHours: e.target.value })}
               className="w-full px-3.5 py-2.5 rounded-md bg-light-surface border border-light-outline-variant font-body text-body-md"
             />
           </div>

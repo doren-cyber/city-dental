@@ -37,7 +37,7 @@ export function DentalServicesPage({ dentalServices, onNavigate }: DentalService
       <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
         <div className="flex flex-col gap-2">
           <span className="font-label text-label-sm text-light-primary uppercase tracking-wider">
-            Daily Dental OPD &middot; Mon to Sat
+            Daily Dental OPD &middot; Mon – Sat &amp; Sunday (9 AM – 1 PM)
           </span>
           <h1 className="font-headline text-headline-lg-mobile lg:text-display-lg text-muted-burgundy text-balance">
             Comprehensive Dental Services

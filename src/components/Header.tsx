@@ -36,7 +36,10 @@ export function Header({ currentRoute, clinicInfo, onNavigate }: HeaderProps) {
               <span className="material-symbols-outlined text-title-md text-light-primary" aria-hidden="true">
                 verified
               </span>
-              <span>An Offsite Clinic of {clinicInfo.parentOrganization}</span>
+              <span>
+                {clinicInfo.tagline || 'Transforming Oral Health & Aesthetics'} &middot;{' '}
+                {clinicInfo.registrationNo ? `Reg No: ${clinicInfo.registrationNo}` : clinicInfo.cityLabel}
+              </span>
             </span>
           </div>
           <div className="flex items-center gap-4">
@@ -86,7 +89,7 @@ export function Header({ currentRoute, clinicInfo, onNavigate }: HeaderProps) {
               <span className="font-headline text-title-lg text-muted-burgundy leading-tight whitespace-nowrap">
                 {clinicInfo.shortName}
               </span>
-              <span className="font-label text-label-sm text-light-secondary whitespace-nowrap">
+              <span className="font-label text-label-sm text-light-primary whitespace-nowrap">
                 {clinicInfo.cityLabel}
               </span>
             </div>

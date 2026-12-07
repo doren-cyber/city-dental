@@ -71,7 +71,11 @@ export function ContactUsPage({ clinicInfo, onSubmitEnquiry }: ContactUsPageProp
                 <h2 className="font-headline text-title-lg text-muted-burgundy">Clinic Address</h2>
                 <p className="font-body text-body-md text-light-on-surface mt-1">{clinicInfo.streetAddress}</p>
                 <p className="font-body text-body-md text-light-on-surface-variant">{clinicInfo.cityStateCountry}</p>
-                <p className="font-body text-body-sm text-light-primary mt-1">{clinicInfo.landmark}</p>
+                {clinicInfo.registrationNo && (
+                  <p className="font-mono text-mono-sm text-light-primary mt-1">
+                    Reg No: {clinicInfo.registrationNo}
+                  </p>
+                )}
               </div>
             </div>
 
@@ -82,7 +86,9 @@ export function ContactUsPage({ clinicInfo, onSubmitEnquiry }: ContactUsPageProp
               <div>
                 <h3 className="font-headline text-title-md text-muted-burgundy">OPD Hours</h3>
                 <p className="font-body text-body-md text-light-on-surface mt-0.5">{clinicInfo.openingHours}</p>
-                <p className="font-body text-body-sm text-light-on-surface-variant">Closed on Sundays</p>
+                <p className="font-body text-body-sm text-light-secondary font-medium">
+                  {clinicInfo.sundayHours || 'Sunday OPD: 09:00 AM – 01:00 PM'}
+                </p>
               </div>
             </div>
 
@@ -123,10 +129,12 @@ export function ContactUsPage({ clinicInfo, onSubmitEnquiry }: ContactUsPageProp
           </div>
 
           <div className="p-6 rounded-xl bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-2">
-            <p className="font-title text-title-md text-muted-burgundy">Parent Hospital Campus</p>
+            <p className="font-title text-title-md text-muted-burgundy">Hospital Registration &amp; Desk</p>
             <p className="font-body text-body-sm text-light-on-surface-variant">
-              {clinicInfo.parentOrganization}, Langol, Imphal West, Manipur. Full inpatient, surgical, and emergency
-              support available 24&times;7 at main campus.
+              {clinicInfo.name}
+              {clinicInfo.registrationNo ? ` (Reg No: ${clinicInfo.registrationNo})` : ''} — {clinicInfo.streetAddress},{' '}
+              {clinicInfo.cityLabel}. Full-service dental operating rooms, implant center, and outpatient specialist
+              care.
             </p>
           </div>
         </div>
