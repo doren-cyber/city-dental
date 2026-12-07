@@ -8,7 +8,7 @@ interface FooterProps {
 export function Footer({ clinicInfo, onNavigate }: FooterProps) {
   return (
     <footer className="bg-light-surface-container-low text-light-on-surface border-t border-light-outline-variant mt-12">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 grid grid-cols-1 md:grid-cols-4 gap-8">
+      <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10 py-12 grid grid-cols-1 md:grid-cols-4 gap-8">
         <div className="md:col-span-2 flex flex-col gap-3">
           <div className="flex items-center gap-3">
             <div className="w-9 h-9 rounded-md bg-light-primary text-light-on-primary flex items-center justify-center shrink-0">
@@ -95,7 +95,7 @@ export function Footer({ clinicInfo, onNavigate }: FooterProps) {
         </div>
       </div>
 
-      <div className="border-t border-light-outline-variant py-4 px-4 sm:px-6 lg:px-8 text-center font-body text-body-sm text-light-on-surface-variant">
+      <div className="border-t border-light-outline-variant py-4 px-5 sm:px-8 lg:px-10 text-center font-body text-body-sm text-light-on-surface-variant">
         {clinicInfo.name} &middot; {clinicInfo.cityLabel} &middot; Associated with {clinicInfo.parentOrganization}
       </div>
     </footer>

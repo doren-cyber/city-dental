@@ -150,7 +150,7 @@ export function BookAppointmentPage({
 
   if (confirmedBooking) {
     return (
-      <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16">
+      <div className="max-w-3xl mx-auto px-5 sm:px-8 lg:px-10 py-12 lg:py-16">
         <div className="p-8 sm:p-10 rounded-xl bg-light-surface-container-lowest border border-light-outline-variant shadow-sm flex flex-col gap-6">
           <div className="flex items-center gap-3">
             <div className="w-12 h-12 rounded-full bg-success/15 text-success flex items-center justify-center shrink-0">
@@ -247,7 +247,7 @@ export function BookAppointmentPage({
   const timeSlots = type === 'dental' ? TIME_SLOTS_DENTAL : TIME_SLOTS_SPECIALIST;
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16 grid grid-cols-1 lg:grid-cols-12 gap-10">
+    <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10 py-12 lg:py-16 grid grid-cols-1 lg:grid-cols-12 gap-10">
       <div className="lg:col-span-8">
         <div className="mb-8">
           <span className="font-label text-label-sm text-light-primary uppercase tracking-wider">

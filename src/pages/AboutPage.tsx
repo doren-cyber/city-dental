@@ -9,7 +9,7 @@ interface AboutPageProps {
 
 export function AboutPage({ clinicInfo, onNavigate }: AboutPageProps) {
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16 flex flex-col gap-12">
+    <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10 py-12 lg:py-16 flex flex-col gap-12">
       {/* Page Intro */}
       <section className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center bg-light-surface-container-lowest p-8 lg:p-12 rounded-xl border border-light-outline-variant shadow-sm">
         <div className="lg:col-span-6 flex flex-col gap-4">

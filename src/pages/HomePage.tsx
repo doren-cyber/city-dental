@@ -39,7 +39,7 @@ export function HomePage({
     <div>
       {/* 1. Hero Section */}
       <section className="bg-light-surface-container-lowest border-b border-light-outline-variant">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-20 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+        <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10 py-12 lg:py-20 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
           <div className="lg:col-span-6 flex flex-col gap-6">
             <div className="inline-flex items-center gap-2 self-start px-3 py-1.5 rounded-full bg-light-surface-container-low border border-light-outline-variant">
               <span className="material-symbols-outlined text-title-md text-light-secondary" aria-hidden="true">
@@ -125,7 +125,7 @@ export function HomePage({
       </section>
 
       {/* 2. Introduction to Shija City Dental Hospitals */}
-      <section className="py-12 lg:py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+      <section className="py-12 lg:py-16 px-5 sm:px-8 lg:px-10 max-w-7xl mx-auto">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center bg-light-surface-container-lowest p-8 lg:p-10 rounded-xl border border-light-outline-variant shadow-sm">
           <div className="lg:col-span-5">
             <ImageWithFallback
@@ -163,7 +163,7 @@ export function HomePage({
       </section>
 
       {/* 3. Featured Dental Services */}
-      <section className="py-12 lg:py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+      <section className="py-12 lg:py-16 px-5 sm:px-8 lg:px-10 max-w-7xl mx-auto">
         <div className="flex flex-wrap items-end justify-between gap-4 mb-10">
           <div className="flex flex-col gap-2">
             <span className="font-label text-label-sm text-light-primary uppercase tracking-wider">
@@ -238,7 +238,7 @@ export function HomePage({
 
       {/* 4. Why Choose Us */}
       <section className="py-12 lg:py-16 bg-light-surface-container-low border-y border-light-outline-variant">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
           <div className="mb-10">
             <h2 className="font-headline text-headline-lg-mobile lg:text-headline-lg text-muted-burgundy">
               Why Choose Shija City Dental Hospitals
@@ -301,7 +301,7 @@ export function HomePage({
       </section>
 
       {/* 5. Visiting Specialists from Shija Hospitals */}
-      <section className="py-12 lg:py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+      <section className="py-12 lg:py-16 px-5 sm:px-8 lg:px-10 max-w-7xl mx-auto">
         <div className="flex flex-wrap items-end justify-between gap-4 mb-10">
           <div className="flex flex-col gap-2">
             <span className="font-label text-label-sm text-light-secondary uppercase tracking-wider">
@@ -359,7 +359,7 @@ export function HomePage({
       </section>
 
       {/* 6. Upcoming OPD Schedule & Meet Our Doctors */}
-      <section className="py-12 lg:py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8">
+      <section className="py-12 lg:py-16 px-5 sm:px-8 lg:px-10 max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8">
         {/* Upcoming OPD Schedule Summary */}
         <div className="lg:col-span-7 p-6 sm:p-8 rounded-xl bg-light-surface-container-lowest border border-light-outline-variant shadow-sm flex flex-col justify-between gap-6">
           <div>
@@ -466,7 +466,7 @@ export function HomePage({
       </section>
 
       {/* 7. Location and Contact Information */}
-      <section className="py-12 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+      <section className="py-12 px-5 sm:px-8 lg:px-10 max-w-7xl mx-auto">
         <div className="p-8 rounded-xl bg-light-surface-container-low text-light-on-surface border border-light-outline-variant shadow-sm grid grid-cols-1 md:grid-cols-3 gap-8 items-center">
           <div className="flex flex-col gap-2">
             <span className="font-label text-label-sm text-light-secondary uppercase tracking-wider">Visit Us</span>

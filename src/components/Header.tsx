@@ -28,7 +28,7 @@ export function Header({ currentRoute, clinicInfo, onNavigate }: HeaderProps) {
   return (
     <>
       {/* Top Utility Bar */}
-      <div className="bg-light-surface-container-low text-light-on-surface py-2 px-4 sm:px-6 lg:px-8 border-b border-light-outline-variant">
+      <div className="bg-light-surface-container-low text-light-on-surface py-2.5 px-5 sm:px-8 lg:px-10 border-b border-light-outline-variant">
         <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2 text-body-sm">
           <div className="flex items-center gap-4">
             <span className="inline-flex items-center gap-1.5">
@@ -65,7 +65,7 @@ export function Header({ currentRoute, clinicInfo, onNavigate }: HeaderProps) {
 
       {/* Primary Navigation Header */}
       <header className="sticky top-0 z-40 bg-light-surface-container-lowest border-b border-light-outline-variant shadow-sm">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
+        <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10 h-20 flex items-center justify-between gap-4">
           <button
             type="button"
             onClick={() => handleNavClick('home')}
@@ -135,7 +135,7 @@ export function Header({ currentRoute, clinicInfo, onNavigate }: HeaderProps) {
 
         {/* Mobile Navigation Drawer */}
         {mobileMenuOpen && (
-          <div className="lg:hidden bg-light-surface-container-lowest border-t border-light-outline-variant px-4 py-4 shadow-md">
+          <div className="lg:hidden bg-light-surface-container-lowest border-t border-light-outline-variant px-5 py-5 shadow-md">
             <nav aria-label="Mobile Navigation" className="flex flex-col gap-1">
               {NAV_ITEMS.map((item) => {
                 const isActive = currentRoute === item.route;

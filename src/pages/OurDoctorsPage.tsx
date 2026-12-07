@@ -13,7 +13,7 @@ export function OurDoctorsPage({ doctors, onNavigate }: OurDoctorsPageProps) {
   const filteredDoctors = doctors.filter((doc) => roleFilter === 'All' || doc.role === roleFilter);
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16 flex flex-col gap-10">
+    <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10 py-12 lg:py-16 flex flex-col gap-10">
       <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
         <div className="flex flex-col gap-2">
           <span className="font-label text-label-sm text-light-primary uppercase tracking-wider">
