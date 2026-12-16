@@ -57,7 +57,7 @@ export function Footer({ clinicInfo, onNavigate }: FooterProps) {
             onClick={() => onNavigate('visiting-specialists')}
             className="font-body text-body-sm text-light-primary hover:underline text-left"
           >
-            Visiting Specialists
+            Specialist Clinics
           </button>
           <button
             type="button"

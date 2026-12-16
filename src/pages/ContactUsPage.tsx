@@ -56,7 +56,7 @@ export function ContactUsPage({ clinicInfo, onSubmitEnquiry }: ContactUsPageProp
           Contact <BrandTitle text="ShijaCity Dental Hospital" />
         </h1>
         <p className="font-body text-body-lg text-light-on-surface-variant max-w-2xl">
-          Reach our central Imphal clinic desk for dental OPD timings, visiting specialist confirmations, or directions.
+          Reach our central Imphal clinic desk for dental OPD timings, MDS specialist confirmations, or directions.
         </p>
       </div>
 
@@ -219,7 +219,7 @@ export function ContactUsPage({ clinicInfo, onSubmitEnquiry }: ContactUsPageProp
                     className="w-full px-3.5 py-2.5 rounded-md bg-light-surface border border-light-outline-variant font-body text-body-md text-light-on-surface focus:outline-none focus:border-light-primary"
                   >
                     <option value="Dental Treatment Enquiry">Dental Treatment Enquiry</option>
-                    <option value="Visiting Specialist Schedule">Visiting Specialist Schedule</option>
+                    <option value="MDS Specialist Schedule">MDS Specialist Schedule</option>
                     <option value="Fee & Insurance Guidance">Fee &amp; Insurance Guidance</option>
                     <option value="Feedback">Feedback</option>
                   </select>

@@ -91,12 +91,10 @@ export function BookAppointmentPage({
       setServiceOrSpeciality(
         nextType === 'dental'
           ? dentalServices[0]?.title ?? 'General Dentistry'
-          : visitingSpecialists[0]?.speciality ?? 'Cardiology'
+          : visitingSpecialists[0]?.speciality ?? 'Oral & Maxillofacial Surgery'
       );
     }
-    if (prefill.preferredDoctor) {
-      setPreferredDoctor(prefill.preferredDoctor);
-    }
+    setPreferredDoctor(prefill.preferredDoctor ?? '');
     setPreferredTimeSlot(nextType === 'dental' ? TIME_SLOTS_DENTAL[1] : TIME_SLOTS_SPECIALIST[2]);
     setConfirmedBooking(null);
   }, [prefill, dentalServices, visitingSpecialists]);
@@ -108,14 +106,15 @@ export function BookAppointmentPage({
       setServiceOrSpeciality(dentalServices[0]?.title ?? 'General Dentistry');
       setPreferredTimeSlot(TIME_SLOTS_DENTAL[1]);
     } else {
-      setServiceOrSpeciality(visitingSpecialists[0]?.speciality ?? 'Cardiology');
+      setServiceOrSpeciality(visitingSpecialists[0]?.speciality ?? 'Oral & Maxillofacial Surgery');
       setPreferredTimeSlot(TIME_SLOTS_SPECIALIST[2]);
     }
   };
 
-  const availableDoctors = doctors.filter((doc) =>
-    type === 'dental' ? doc.role === 'Dental Team' : doc.role === 'Visiting Specialist'
-  );
+  const availableDoctors =
+    type === 'dental'
+      ? doctors
+      : doctors.filter((doc) => doc.qualification.includes('MDS'));
 
   const selectedSpecialistMeta =
     type === 'specialist'
@@ -233,7 +232,7 @@ export function BookAppointmentPage({
             <div>
               <p className="font-label text-label-sm text-light-on-surface-variant">OPD Department</p>
               <p className="font-title text-title-md text-muted-burgundy">
-                {confirmedBooking.type === 'dental' ? 'Daily Dental OPD' : 'Visiting Specialist OPD'}
+                {confirmedBooking.type === 'dental' ? 'Daily Dental OPD' : 'MDS Specialist Clinic'}
               </p>
             </div>
             <div>
@@ -296,7 +295,7 @@ export function BookAppointmentPage({
             Book an Appointment
           </h1>
           <p className="font-body text-body-lg text-light-on-surface-variant mt-2">
-            Request a Daily Dental OPD visit or schedule a fixed-day Visiting Specialist consultation.
+            Request a Daily Dental OPD visit or schedule a consultation with an MDS Dental Specialist.
           </p>
         </div>
 
@@ -343,9 +342,9 @@ export function BookAppointmentPage({
                   medical_services
                 </span>
                 <div>
-                  <p className="font-title text-title-md text-muted-burgundy">Visiting Specialist OPD</p>
+                  <p className="font-title text-title-md text-muted-burgundy">MDS Specialist Clinics</p>
                   <p className="font-body text-body-sm text-light-on-surface-variant">
-                    Fixed Weekly Days &middot; Multi-Speciality Consultants
+                    Scheduled Specialist Dental Consultants
                   </p>
                 </div>
               </button>
@@ -356,7 +355,7 @@ export function BookAppointmentPage({
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
               <label htmlFor="service-select" className="block font-label text-label-sm text-muted-burgundy mb-1.5">
-                {type === 'dental' ? 'Dental Service' : 'Medical Speciality'}
+                {type === 'dental' ? 'Dental Service' : 'Specialist Department'}
               </label>
               <select
                 id="service-select"
@@ -366,7 +365,11 @@ export function BookAppointmentPage({
                   setServiceOrSpeciality(val);
                   if (type === 'specialist') {
                     const matched = visitingSpecialists.find((s) => s.speciality === val);
-                    if (matched) setPreferredDoctor(matched.consultantName);
+                    if (matched && !matched.consultantName.includes('&') && !matched.consultantName.includes(',')) {
+                      setPreferredDoctor(matched.consultantName);
+                    } else {
+                      setPreferredDoctor('');
+                    }
                   }
                 }}
                 className="w-full px-3.5 py-2.5 rounded-md bg-light-surface border border-light-outline-variant font-body text-body-md text-light-on-surface focus:outline-none focus:border-light-primary"
@@ -658,7 +661,7 @@ export function BookAppointmentPage({
         <div className="p-6 rounded-xl bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-4">
           <h2 className="font-headline text-title-lg text-muted-burgundy">OPD Desk Assistance</h2>
           <p className="font-body text-body-sm text-light-on-surface-variant">
-            Need urgent same-day dental pain relief or help confirming a visiting consultant&rsquo;s availability?
+            Need urgent same-day dental pain relief or help confirming a specialist consultant&rsquo;s availability?
           </p>
           <div className="flex flex-col gap-2 pt-1">
             <a

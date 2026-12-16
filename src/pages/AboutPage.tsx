@@ -29,8 +29,9 @@ export function AboutPage({ clinicInfo, onNavigate }: AboutPageProps) {
             {clinicInfo.streetAddress}, {clinicInfo.cityStateCountry}.
           </p>
           <p className="font-body text-body-md text-light-on-surface-variant text-pretty">
-            Our clinical model pairs specialized dental departments with scheduled visiting senior medical consultants so
-            families receive comprehensive dental and medical outpatient care under one calm roof.
+            Our clinical team pairs experienced general dental surgeons with MDS specialists across Oral &amp;
+            Maxillofacial Surgery, Prosthodontics, Endodontics, Periodontics, Paediatric Dentistry, and Orthodontics under
+            one calm roof.
           </p>
           {clinicInfo.registrationNo && (
             <p className="font-mono text-mono-sm text-light-primary">
@@ -104,8 +105,8 @@ export function AboutPage({ clinicInfo, onNavigate }: AboutPageProps) {
             </span>
             <h3 className="font-headline text-title-lg text-muted-burgundy">Multi-Speciality Coordination</h3>
             <p className="font-body text-body-md text-light-on-surface-variant">
-              Pre-procedure cardiac and medical fitness clearances, conscious sedation support, and specialist outpatient
-              consultations coordinated smoothly on-site.
+              Coordinated care between General Dentistry and six specialized MDS departments, conscious sedation support,
+              and dedicated implant suites on-site.
             </p>
           </div>
         </div>

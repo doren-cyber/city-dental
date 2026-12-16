@@ -30,8 +30,8 @@ export function HomePage({
 }: HomePageProps) {
   const featuredServices = dentalServices.filter((s) => s.featured).slice(0, 3);
   const previewDoctors = [
-    doctors.find((d) => d.role === 'Dental Team'),
-    doctors.find((d) => d.role === 'Visiting Specialist'),
+    doctors.find((d) => d.experience.toLowerCase().includes('senior dental surgeon')) ?? doctors[0],
+    doctors.find((d) => d.qualification.includes('MDS')) ?? doctors[1],
   ].filter(Boolean) as DoctorProfile[];
 
   const summarySchedule = opdSchedule.slice(0, 3);
@@ -102,10 +102,10 @@ export function HomePage({
                 onClick={() => onNavigate('visiting-specialists')}
                 className="text-left p-4 rounded-lg bg-light-surface-container-low border border-light-outline-variant hover:border-light-secondary transition-colors duration-150"
               >
-                <p className="font-label text-label-sm text-light-secondary">MULTI-SPECIALITY OPD</p>
-                <p className="font-title text-title-md text-muted-burgundy mt-1">Visiting Specialist OPD</p>
+                <p className="font-label text-label-sm text-light-secondary">SPECIALIZED DEPARTMENTS</p>
+                <p className="font-title text-title-md text-muted-burgundy mt-1">MDS Specialist Clinics</p>
                 <p className="font-body text-body-sm text-light-on-surface-variant mt-0.5">
-                  6 medical specialities on fixed weekly days.
+                  6 specialized MDS dental clinics on scheduled weekly days.
                 </p>
               </button>
             </div>
@@ -144,8 +144,8 @@ export function HomePage({
             <p className="font-body text-body-lg text-light-on-surface-variant text-pretty">
               {clinicInfo.name} is an independent multi-speciality dental hospital located at {clinicInfo.streetAddress},{' '}
               {clinicInfo.cityLabel}. Equipped with 10 functional operating rooms, a dedicated implant suite, and
-              advanced 3D imaging, we bring daily dental care and scheduled visiting specialist consultations together under
-              one roof.
+              advanced 3D imaging, our 20 dental surgeons and MDS specialists deliver daily and scheduled care under one
+              roof.
             </p>
             <div className="pt-2">
               <button
@@ -280,9 +280,9 @@ export function HomePage({
                   medical_services
                 </span>
               </div>
-              <h3 className="font-headline text-title-md text-muted-burgundy">Visiting Specialists</h3>
+              <h3 className="font-headline text-title-md text-muted-burgundy">MDS Dental Specialists</h3>
               <p className="font-body text-body-sm text-light-on-surface-variant">
-                Six core medical specialities consulting on fixed weekly days right at our Keishampat hospital.
+                Six dedicated MDS specialty dental departments consulting right at our Keishampat hospital.
               </p>
             </div>
 
@@ -301,18 +301,18 @@ export function HomePage({
         </div>
       </section>
 
-      {/* 5. Visiting Medical Specialists */}
+      {/* 5. MDS Specialist Dental Clinics */}
       <section className="py-12 lg:py-16 px-5 sm:px-8 lg:px-10 max-w-7xl mx-auto">
         <div className="flex flex-wrap items-end justify-between gap-4 mb-10">
           <div className="flex flex-col gap-2">
             <span className="font-label text-label-sm text-light-secondary uppercase tracking-wider">
-              Fixed-Day Visiting Specialist OPD
+              Specialized Dental Departments
             </span>
             <h2 className="font-headline text-headline-lg-mobile lg:text-headline-lg text-muted-burgundy">
-              Visiting Medical Specialists
+              MDS Specialist Dental Clinics
             </h2>
             <p className="font-body text-body-md text-light-on-surface-variant max-w-prose">
-              Senior medical and surgical consultants hold scheduled weekly outpatient clinics across six specialities.
+              Senior MDS dental specialists lead scheduled outpatient clinics across six clinical dental specialities.
             </p>
           </div>
           <button
@@ -328,17 +328,22 @@ export function HomePage({
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          {visitingSpecialists.map((spec) => (
-            <button
-              key={spec.id}
-              type="button"
-              onClick={() =>
-                onNavigate('book-appointment', {
-                  type: 'specialist',
-                  serviceOrSpeciality: spec.speciality,
-                  preferredDoctor: spec.consultantName,
-                })
-              }
+          {visitingSpecialists.map((spec) => {
+            const singleDoctor =
+              !spec.consultantName.includes('&') && !spec.consultantName.includes(',')
+                ? spec.consultantName
+                : undefined;
+            return (
+              <button
+                key={spec.id}
+                type="button"
+                onClick={() =>
+                  onNavigate('book-appointment', {
+                    type: 'specialist',
+                    serviceOrSpeciality: spec.speciality,
+                    preferredDoctor: singleDoctor,
+                  })
+                }
               className="text-left p-6 rounded-lg bg-light-surface-container-lowest border border-light-outline-variant hover:border-light-secondary transition-colors duration-150 flex flex-col gap-2 group"
             >
               <div className="flex items-center justify-between gap-2 w-full">
@@ -355,7 +360,8 @@ export function HomePage({
               <p className="font-body text-body-sm text-light-on-surface-variant">{spec.consultantName}</p>
               <p className="font-mono text-mono-sm text-light-primary tabular-nums mt-1">{spec.timings}</p>
             </button>
-          ))}
+            );
+          })}
         </div>
       </section>
 
@@ -366,7 +372,7 @@ export function HomePage({
           <div>
             <h2 className="font-headline text-headline-md text-muted-burgundy">Upcoming OPD Schedule</h2>
             <p className="font-body text-body-sm text-light-on-surface-variant mt-1">
-              Daily Dental OPD runs every working day; Visiting Specialists consult on assigned weekly days.
+              General Dentistry runs every day; MDS Specialists consult on assigned weekly days.
             </p>
             <div className="mt-6 divide-y divide-light-outline-variant border-t border-b border-light-outline-variant">
               {summarySchedule.map((slot) => (
@@ -416,40 +422,44 @@ export function HomePage({
           <div>
             <h2 className="font-headline text-headline-md text-muted-burgundy">Meet Our Doctors</h2>
             <p className="font-body text-body-sm text-light-on-surface-variant mt-1">
-              Experienced dental clinicians and visiting senior specialists.
+              Senior dental surgeons and MDS specialty consultants.
             </p>
             <div className="mt-6 flex flex-col gap-4">
-              {previewDoctors.map((doc) => (
-                <button
-                  key={doc.id}
-                  type="button"
-                  onClick={() =>
-                    onNavigate('book-appointment', {
-                      type: doc.role === 'Dental Team' ? 'dental' : 'specialist',
-                      preferredDoctor: doc.name,
-                    })
-                  }
-                  className="text-left flex items-center gap-4 p-3 rounded-lg bg-light-surface-container-low border border-light-outline-variant hover:border-light-primary transition-colors"
-                >
-                  <ImageWithFallback
-                    src={doc.imageUrl}
-                    alt={doc.name}
-                    className="w-14 h-14 rounded-full object-cover border border-light-outline-variant shrink-0"
-                    fallbackIcon="person"
-                    fallbackTitle={doc.name}
-                  />
-                  <div>
-                    <p className="font-title text-title-md text-muted-burgundy">{doc.name}</p>
-                    <p
-                      className={`font-body text-body-sm ${
-                        doc.role === 'Dental Team' ? 'text-light-on-surface-variant' : 'text-light-secondary'
-                      }`}
-                    >
-                      {doc.qualification} &middot; {doc.role}
-                    </p>
-                  </div>
-                </button>
-              ))}
+              {previewDoctors.map((doc) => {
+                const isSpecialist = doc.qualification.includes('MDS');
+                return (
+                  <button
+                    key={doc.id}
+                    type="button"
+                    onClick={() =>
+                      onNavigate('book-appointment', {
+                        type: isSpecialist ? 'specialist' : 'dental',
+                        serviceOrSpeciality: doc.speciality,
+                        preferredDoctor: doc.name,
+                      })
+                    }
+                    className="text-left flex items-center gap-4 p-3 rounded-lg bg-light-surface-container-low border border-light-outline-variant hover:border-light-primary transition-colors"
+                  >
+                    <ImageWithFallback
+                      src={doc.imageUrl}
+                      alt={doc.name}
+                      className="w-14 h-14 rounded-full object-cover object-top border border-light-outline-variant shrink-0"
+                      fallbackIcon="person"
+                      fallbackTitle={doc.name}
+                    />
+                    <div>
+                      <p className="font-title text-title-md text-muted-burgundy">{doc.name}</p>
+                      <p
+                        className={`font-body text-body-sm ${
+                          isSpecialist ? 'text-light-secondary' : 'text-light-on-surface-variant'
+                        }`}
+                      >
+                        {doc.qualification} &middot; {doc.speciality}
+                      </p>
+                    </div>
+                  </button>
+                );
+              })}
             </div>
           </div>
 
@@ -458,7 +468,7 @@ export function HomePage({
             onClick={() => onNavigate('our-doctors')}
             className="inline-flex items-center gap-2 font-label text-label-lg text-light-primary hover:underline self-start"
           >
-            <span>View Full Medical &amp; Dental Team</span>
+            <span>View All {doctors.length} Doctors</span>
             <span className="material-symbols-outlined text-title-md" aria-hidden="true">
               arrow_forward
             </span>

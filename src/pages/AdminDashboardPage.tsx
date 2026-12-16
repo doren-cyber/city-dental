@@ -388,7 +388,7 @@ export function AdminDashboardPage({
           [
             { id: 'appointments', label: 'Appointments & Enquiries' },
             { id: 'schedule', label: 'OPD Timetable' },
-            { id: 'specialists', label: 'Visiting Specialists' },
+            { id: 'specialists', label: 'Specialist Clinics' },
             { id: 'doctors-services', label: 'Doctors & Services' },
             { id: 'clinic', label: 'Clinic Details' },
           ] as const
@@ -738,7 +738,7 @@ export function AdminDashboardPage({
                 className="w-full px-3 py-2 rounded-md bg-light-surface-container-lowest border border-light-outline-variant text-body-sm"
               >
                 <option value="Daily Dental OPD">Daily Dental OPD</option>
-                <option value="Visiting Specialist OPD">Visiting Specialist OPD</option>
+                <option value="Visiting Specialist OPD">MDS Specialist OPD</option>
               </select>
             </div>
             <div>
@@ -1001,8 +1001,8 @@ export function AdminDashboardPage({
                 onChange={(e) => setNewDocRole(e.target.value as DoctorProfile['role'])}
                 className="px-3 py-2 rounded-md bg-light-surface-container-lowest border border-light-outline-variant text-body-sm"
               >
-                <option value="Dental Team">Dental Team</option>
-                <option value="Visiting Specialist">Visiting Specialist</option>
+                <option value="Dental Team">Dental Team (BDS / MDS)</option>
+                <option value="Visiting Specialist">Specialist Consultant</option>
               </select>
               <input
                 type="text"

@@ -326,7 +326,7 @@ function seedCatalogIfEmpty(forceReset = false) {
     `);
     insertSeedCatalog(true);
     db.prepare('INSERT OR REPLACE INTO seed_meta (key, value) VALUES (?, ?)').run(
-      'independent_unit_v3',
+      'pdf_doctors_v4',
       new Date().toISOString()
     );
     return;
@@ -485,7 +485,7 @@ function seedCatalogIfEmpty(forceReset = false) {
       );
     });
   }
-  const synced = db.prepare('SELECT value FROM seed_meta WHERE key = ?').get('independent_unit_v3') as
+  const synced = db.prepare('SELECT value FROM seed_meta WHERE key = ?').get('pdf_doctors_v4') as
     | { value: string }
     | undefined;
   if (!synced) {
@@ -496,9 +496,12 @@ function seedCatalogIfEmpty(forceReset = false) {
       DELETE FROM opd_schedule;
       DELETE FROM doctors;
     `);
+    db.prepare("DELETE FROM appointments WHERE id = 'apt-2' AND preferred_doctor = ?").run(
+      'Dr. R. K. Sanatomba Singh'
+    );
     insertSeedCatalog(false);
     db.prepare('INSERT OR REPLACE INTO seed_meta (key, value) VALUES (?, ?)').run(
-      'independent_unit_v3',
+      'pdf_doctors_v4',
       new Date().toISOString()
     );
   }

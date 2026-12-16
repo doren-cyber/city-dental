@@ -70,8 +70,8 @@ export function OpdSchedulePage({ opdSchedule, onNavigate }: OpdSchedulePageProp
             OPD Schedule
           </h1>
           <p className="font-body text-body-lg text-light-on-surface-variant max-w-2xl">
-            General Dentistry runs all days (Mon–Sat: 8:30 AM–6:00 PM; Sunday OPD: 9:00 AM–1:00 PM). Specialist dental
-            departments and Visiting Medical Specialists consult on scheduled weekly days.
+            General Dentistry runs all days (Mon–Sat: 8:30 AM–6:00 PM; Sunday OPD: 9:00 AM–1:00 PM). Specialist MDS
+            dental departments consult on scheduled weekly days.
           </p>
         </div>
 
@@ -92,6 +92,7 @@ export function OpdSchedulePage({ opdSchedule, onNavigate }: OpdSchedulePageProp
         <div className="flex flex-wrap gap-2" role="tablist" aria-label="Filter by OPD department">
           {(['All', 'Daily Dental OPD', 'Visiting Specialist OPD'] as const).map((dept) => {
             const active = departmentFilter === dept;
+            const label = dept === 'Visiting Specialist OPD' ? 'MDS Specialist OPD' : dept;
             return (
               <button
                 key={dept}
@@ -105,7 +106,7 @@ export function OpdSchedulePage({ opdSchedule, onNavigate }: OpdSchedulePageProp
                     : 'bg-light-surface-container-low text-light-on-surface-variant hover:text-light-primary'
                 }`}
               >
-                {dept}
+                {label}
               </button>
             );
           })}
@@ -153,7 +154,9 @@ export function OpdSchedulePage({ opdSchedule, onNavigate }: OpdSchedulePageProp
                   <tr key={slot.id} className="hover:bg-light-surface-container-low/50 transition-colors">
                     <td className="py-4 px-5">
                       <p className="font-title text-title-md text-muted-burgundy">{slot.title}</p>
-                      <p className="font-body text-body-sm text-light-on-surface-variant">{slot.department}</p>
+                      <p className="font-body text-body-sm text-light-on-surface-variant">
+                        {isDental ? 'Daily Dental OPD' : 'MDS Specialist OPD'}
+                      </p>
                     </td>
                     <td className="py-4 px-5 font-body text-body-md text-light-on-surface">{slot.teamOrDoctor}</td>
                     <td className="py-4 px-5 font-body text-body-md text-light-on-surface">{slot.days}</td>
@@ -172,8 +175,11 @@ export function OpdSchedulePage({ opdSchedule, onNavigate }: OpdSchedulePageProp
                             type: isDental ? 'dental' : 'specialist',
                             serviceOrSpeciality: isDental
                               ? 'General Dentistry'
-                              : slot.title.replace(' Visiting OPD', ''),
-                            preferredDoctor: isDental ? undefined : slot.teamOrDoctor,
+                              : slot.title.replace(' OPD', ''),
+                            preferredDoctor:
+                              isDental || slot.teamOrDoctor.includes('&') || slot.teamOrDoctor.includes('·')
+                                ? undefined
+                                : slot.teamOrDoctor,
                           })
                         }
                         className="px-3.5 py-2 rounded-md bg-light-primary text-light-on-primary font-label text-label-sm hover:bg-light-primary-container disabled:opacity-40 transition-colors whitespace-nowrap"

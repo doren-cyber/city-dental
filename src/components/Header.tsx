@@ -13,7 +13,7 @@ const NAV_ITEMS: { route: PageRoute; label: string }[] = [
   { route: 'home', label: 'Home' },
   { route: 'about-us', label: 'About Us' },
   { route: 'dental-services', label: 'Dental Services' },
-  { route: 'visiting-specialists', label: 'Visiting Specialists' },
+  { route: 'visiting-specialists', label: 'Specialist Clinics' },
   { route: 'opd-schedule', label: 'OPD Schedule' },
   { route: 'our-doctors', label: 'Our Doctors' },
   { route: 'contact-us', label: 'Contact Us' },
