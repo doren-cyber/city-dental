@@ -10,20 +10,13 @@ import type {
 export const CLINIC_LOGO_PATH = '/assets/aistudio/SCDH_logo_Original_6b116ddb.png';
 
 export const STITCH_IMAGES = {
-  heroClinic:
-    'https://lh3.googleusercontent.com/aida/ALJJyrBMo9Qbyb7XL3igy-3LPhLLIDeaffH8l8Rkr-qG9LgCY0_j2u-Wi6lVDY3FE0fp0Oey4wq14aKQt05FAerUG3hJkOophclUXvWs8um76WNiWRX-RciNHFo3FyzK06sgGJ4sqTnaJvdrJodbGgo2ccLcnEroDa8AJKUE8NQ6a9AHyouvxVQTJjthA8rtVLVEJcnzTi_HAP7hLWe4SGnNjtPg-a04YokFIW8bV4lDxotl6Ax9CUOJvRt4CM_Q1o0',
-  dentalEquipment:
-    'https://lh3.googleusercontent.com/aida/ALJJyrCOapCtd89tj4vXsTmHffz2zWelX7xz0rUIwsH30PedT1iitzA78dK6PTffB2_C2oi2E21viJv2r977X16KfepArEE7WKVIt_NC6kTIq3wZrq7lXfabhsjMPM8eOrGB-nUhm6z6aaeLkzM7IG21zsZ3S5N3g07T3YuhIzlI5WpfjEsc8si0GxyyGiMrgjBkQp-_ZoV-gq3FGUeeg16cCJGhd39_Y0kTlVBVIzMSuBsjwWIiPBseAXbbLc6qVZRKcj4',
-  generalDentistry:
-    'https://lh3.googleusercontent.com/aida/ALJJyrAC5XUB-t3bumNeUlGfIKOFXKtshUPUnxvSZuhdkiM5NExZaeOywIbfCAz6_loOt9sU8aLCCFrWV7xkI36-co5CJQQH3j_0_6Jj0VYtdtXnwSVBVTpeR_q11sQEs0CZeDyyCrlu8oDu1v7xH_iOyHenRxW9Mg3zbzAG-NUiKEX-H9UEZHRX0AmAeQo3fLXiR4mF5Ltt4o06MH9LEkzXsMXeSVfHrhiEMjDIoO8vm78WPw0w3ox5iJmflySLss0loky6_LSq',
-  implantsRct:
-    'https://lh3.googleusercontent.com/aida/ALJJyrCel7NjVSvaoyeldtbgf-ZF8Ahi-Si5yf1g0vpwo8B9qGaepQR5-egHEJBgXLBkUMMok8bLPOGXz09pBzQCDIzM2MnjLkclrGzIVI8FnHjY-6Ts500wvrYkONtvv7mdVtn3oRq-7gbMsPQ0mkgI0PYjTH0JFmdEw8WRY74ZpZOCBgeOsXuhFyqlCLn5oIiUYo_Uv0HFc75popl-AuhUe-Qy-2PIs8-0MOH6nqgAOWhrK9gBdwJfoGWjskym1s1QIQ',
-  orthodonticsCosmetic:
-    'https://lh3.googleusercontent.com/aida/ALJJyrCyBlkHcPTtuSlPSZrUl1ZIr3Sfj2gq_xvhuv0UOb2j8tHPB-vYC8pwlDMDh3ZV32s2bT05u0Y9dryM4m7A-cMPI7u8zYuchRlt0CHmsaHnqIXIH3XyfFUZUonsPofCndlWsiia0QUHi_uvPRV5d1Ry6Uq88lq4MD4NI-PvCw1e3NAmrxQkwXHBrhRVsMc-TrFTTjy3ciaacd8ekqROUyg9SzjMVOF3ZtiS92n-64d_qgrkC7FO9EFhw1zWjkvqae8xzrqulE064A',
-  doctorFemale:
-    'https://lh3.googleusercontent.com/aida/ALJJyrC5vU6LROtIHCCLadmgA5zdcUOV2OsE6wQUbcetIt6MeXZ03XR520r4J_gP5NBDa08Ej-LnwaHo0oEV6lAxktTbbrX3bHdUDhKHTMYc1Hqptjw0iKgulWe5S-AC3f5Y3WxprP1JyGaKKiTBO4dYyR4mzmAt8BWcUF6ElhIWGhkCVIEjn95ExuKyXqRBDffo4Sr_oAS99OIr209N_zEH0XadLIKtONooZ6yPE0wzECM8pYzi4ETSB6fQch7YAONTg3sq',
-  doctorMale:
-    'https://lh3.googleusercontent.com/aida/ALJJyrDOtBb7ivgJwlx-L0SY2lLFRlPJlswZDWsGvjT53_kOtC7JFdHt7-pRTvOo0RPXYMOMhnxBG8R6GYSy6XUTUG3Wr8edgAV4In8LTCxE6tnDckIc6g_efUA5VZZm2E3qW6WE1q0OgwZXegr84J0ukTfPjZndlM7Qzg6bZKViGIGzBAAt7rcvfbKENu_K_p8fhk9lAaNDqA5ODa8RY5Yy0r0DDoAZSz3yEUwYjqgVzyOsqCekkORQsRfSJFxBeVyi6g',
+  heroClinic: '/assets/clinic/hero-clinic.jpg',
+  dentalEquipment: '/assets/clinic/dental-equipment.jpg',
+  generalDentistry: '/assets/clinic/general-dentistry.jpg',
+  implantsRct: '/assets/clinic/implants-rct.jpg',
+  orthodonticsCosmetic: '/assets/clinic/orthodontics-cosmetic.jpg',
+  doctorFemale: '',
+  doctorMale: '',
 };
 
 export const OFFICIAL_EQUIPMENT_LIST: string[] = [
