@@ -33,7 +33,7 @@ export const OFFICIAL_EQUIPMENT_LIST: string[] = [
 
 export const DEFAULT_CLINIC_INFO: ClinicInfo = {
   name: 'ShijaCity Dental Hospital Pvt. Ltd.',
-  shortName: 'Shija City Dental',
+  shortName: 'ShijaCity Dental Hospital',
   cityLabel: 'Imphal, Manipur',
   tagline: 'Transforming Oral Health & Aesthetics',
   registrationNo: 'MNHCR/NO/201/DC/2020',

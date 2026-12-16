@@ -107,15 +107,8 @@ export function OurDoctorsPage({ doctors, onNavigate }: OurDoctorsPageProps) {
                     fallbackTitle={doc.name}
                   />
                   <div>
-                    <p
-                      className={`font-label text-label-sm ${
-                        isSpecialist ? 'text-light-secondary' : 'text-light-primary'
-                      }`}
-                    >
-                      {doc.qualification} &middot; {isSpecialist ? 'MDS Consultant' : 'Dental OPD'}
-                    </p>
                     <h2 className="font-headline text-title-lg text-muted-burgundy">{doc.name}</h2>
-                    <p className="font-body text-body-sm text-light-on-surface-variant">{doc.speciality}</p>
+                    <p className="font-body text-body-sm text-light-on-surface-variant mt-0.5">{doc.speciality}</p>
                   </div>
                 </div>
 

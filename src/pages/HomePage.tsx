@@ -42,13 +42,20 @@ export function HomePage({
       <section className="bg-light-surface-container-lowest border-b border-light-outline-variant">
         <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10 py-12 lg:py-20 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
           <div className="lg:col-span-6 flex flex-col gap-6">
-            <div className="inline-flex items-center gap-2 self-start px-3 py-1.5 rounded-full bg-light-surface-container-low border border-light-outline-variant">
-              <span className="material-symbols-outlined text-title-md text-light-secondary" aria-hidden="true">
-                dentistry
-              </span>
-              <span className="font-label text-label-sm text-light-on-surface">
-                {clinicInfo.tagline || 'Transforming Oral Health & Aesthetics'}
-              </span>
+            <div className="flex flex-col gap-3">
+              <BrandTitle
+                text="ShijaCity Dental Hospital"
+                showMeiteiMayek
+                className="text-[22px] sm:text-[26px]"
+              />
+              <div className="inline-flex items-center gap-2 self-start px-3 py-1.5 rounded-full bg-light-surface-container-low border border-light-outline-variant">
+                <span className="material-symbols-outlined text-title-md text-light-secondary" aria-hidden="true">
+                  dentistry
+                </span>
+                <span className="font-label text-label-sm text-light-on-surface">
+                  {clinicInfo.tagline || 'Transforming Oral Health & Aesthetics'}
+                </span>
+              </div>
             </div>
 
             <h1 className="font-headline text-display-lg-mobile lg:text-display-lg text-muted-burgundy text-balance">
@@ -449,13 +456,7 @@ export function HomePage({
                     />
                     <div>
                       <p className="font-title text-title-md text-muted-burgundy">{doc.name}</p>
-                      <p
-                        className={`font-body text-body-sm ${
-                          isSpecialist ? 'text-light-secondary' : 'text-light-on-surface-variant'
-                        }`}
-                      >
-                        {doc.qualification} &middot; {doc.speciality}
-                      </p>
+                      <p className="font-body text-body-sm text-light-on-surface-variant">{doc.speciality}</p>
                     </div>
                   </button>
                 );
@@ -482,7 +483,7 @@ export function HomePage({
           <div className="flex flex-col gap-2">
             <span className="font-label text-label-sm text-light-secondary uppercase tracking-wider">Visit Us</span>
             <h2 className="font-headline text-headline-md text-muted-burgundy">
-              <BrandTitle text={clinicInfo.name} />
+              <BrandTitle text="ShijaCity Dental Hospital" showMeiteiMayek className="text-[20px] sm:text-[22px]" />
             </h2>
             <p className="font-body text-body-md text-light-on-surface-variant">
               {clinicInfo.streetAddress}, {clinicInfo.cityStateCountry}

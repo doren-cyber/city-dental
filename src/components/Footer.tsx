@@ -23,9 +23,11 @@ export function Footer({ clinicInfo, onNavigate }: FooterProps) {
               alt="Shija City Dental Hospitals Logo"
               className="h-11 w-auto object-contain shrink-0 rounded-md bg-white p-1 border border-light-outline-variant/50"
             />
-            <span className="font-headline text-title-lg text-muted-burgundy">
-              <BrandTitle text={clinicInfo.name} />
-            </span>
+            <BrandTitle
+              text="ShijaCity Dental Hospital"
+              showMeiteiMayek
+              className="text-[19px] sm:text-[21px]"
+            />
           </div>
           <p className="font-body text-body-sm text-light-on-surface-variant max-w-md">
             {clinicInfo.tagline

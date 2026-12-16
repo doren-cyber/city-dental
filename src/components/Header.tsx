@@ -87,16 +87,18 @@ export function Header({ currentRoute, clinicInfo, onNavigate }: HeaderProps) {
               className="h-12 w-auto object-contain shrink-0"
             />
             <div className="flex flex-col">
-              <span className="font-headline text-title-lg text-muted-burgundy leading-tight whitespace-nowrap">
-                <BrandTitle text={clinicInfo.shortName} />
-              </span>
-              <span className="font-label text-label-sm text-light-primary whitespace-nowrap">
+              <BrandTitle
+                text={clinicInfo.shortName}
+                showMeiteiMayek
+                className="text-[14px] sm:text-[16px] xl:text-[17px]"
+              />
+              <span className="font-label text-[11px] text-light-primary leading-tight mt-0.5 whitespace-nowrap">
                 {clinicInfo.cityLabel}
               </span>
             </div>
           </button>
 
-          <nav aria-label="Primary Navigation" className="hidden lg:flex items-center gap-1">
+          <nav aria-label="Primary Navigation" className="hidden lg:flex items-center gap-0.5 xl:gap-1">
             {NAV_ITEMS.map((item) => {
               const isActive = currentRoute === item.route;
               return (
@@ -105,7 +107,7 @@ export function Header({ currentRoute, clinicInfo, onNavigate }: HeaderProps) {
                   type="button"
                   onClick={() => handleNavClick(item.route)}
                   aria-current={isActive ? 'page' : undefined}
-                  className={`px-3 py-2 rounded-md font-label text-label-lg whitespace-nowrap shrink-0 transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary ${
+                  className={`px-2.5 xl:px-3 py-2 rounded-md font-label text-label-lg whitespace-nowrap shrink-0 transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary ${
                     isActive
                       ? 'bg-light-surface-container-low text-light-primary'
                       : 'text-light-on-surface-variant hover:text-light-primary hover:bg-light-surface-container-low'

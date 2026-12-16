@@ -505,6 +505,20 @@ function seedCatalogIfEmpty(forceReset = false) {
       new Date().toISOString()
     );
   }
+
+  const brandSynced = db.prepare('SELECT value FROM seed_meta WHERE key = ?').get('brand_shijacity_v1') as
+    | { value: string }
+    | undefined;
+  if (!brandSynced) {
+    db.prepare("UPDATE clinic_info SET short_name = ? WHERE id = 1 AND short_name = ?").run(
+      'ShijaCity Dental Hospital',
+      'Shija City Dental'
+    );
+    db.prepare('INSERT OR REPLACE INTO seed_meta (key, value) VALUES (?, ?)').run(
+      'brand_shijacity_v1',
+      new Date().toISOString()
+    );
+  }
 }
 
 seedCatalogIfEmpty(false);
