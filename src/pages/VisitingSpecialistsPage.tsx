@@ -105,7 +105,7 @@ export function VisitingSpecialistsPage({
                       preferredDoctor: singleDoctor,
                     })
                   }
-                  className="px-5 py-2.5 rounded-md bg-light-secondary text-light-on-secondary hover:bg-muted-burgundy/90 disabled:opacity-50 font-label text-label-lg transition-colors whitespace-nowrap"
+                  className="px-5 py-2.5 rounded-md bg-light-primary text-light-on-primary hover:bg-light-primary-container disabled:opacity-50 font-label text-label-lg transition-colors whitespace-nowrap"
                 >
                   Book Specialist Slot
                 </button>

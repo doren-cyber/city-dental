@@ -318,7 +318,7 @@ export function HomePage({
           <button
             type="button"
             onClick={() => onNavigate('visiting-specialists')}
-            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-md bg-light-secondary text-light-on-secondary hover:bg-muted-burgundy/90 font-label text-label-lg transition-colors duration-150 whitespace-nowrap"
+            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-md bg-light-surface-container-lowest border border-light-outline-variant text-light-primary hover:bg-light-surface-container-low font-label text-label-lg transition-colors duration-150 whitespace-nowrap"
           >
             <span>View All {visitingSpecialists.length} Specialities</span>
             <span className="material-symbols-outlined text-title-md" aria-hidden="true">

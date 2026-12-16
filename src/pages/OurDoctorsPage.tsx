@@ -140,11 +140,7 @@ export function OurDoctorsPage({ doctors, onNavigate }: OurDoctorsPageProps) {
                     preferredDoctor: doc.name,
                   })
                 }
-                className={`w-full py-2.5 px-4 rounded-md font-label text-label-lg transition-colors ${
-                  isSpecialist
-                    ? 'bg-light-secondary text-light-on-secondary hover:bg-muted-burgundy/90'
-                    : 'bg-light-primary text-light-on-primary hover:bg-light-primary-container'
-                }`}
+                className="w-full py-2.5 px-4 rounded-md font-label text-label-lg transition-colors bg-light-primary text-light-on-primary hover:bg-light-primary-container"
               >
                 Book Consultation
               </button>
